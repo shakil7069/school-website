@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 
@@ -31,7 +32,9 @@ body {
 }
 
 
-/* Header */
+/* =========================
+   Header
+========================= */
 
 header {
     background: linear-gradient(135deg, #006a4e, #00875f);
@@ -69,7 +72,9 @@ header p {
 }
 
 
-/* Navigation */
+/* =========================
+   Navigation
+========================= */
 
 nav {
     background: #004d3a;
@@ -101,7 +106,9 @@ nav a:hover {
 }
 
 
-/* Hero */
+/* =========================
+   Hero
+========================= */
 
 .hero {
     min-height: 400px;
@@ -160,7 +167,9 @@ nav a:hover {
 }
 
 
-/* Sections */
+/* =========================
+   Sections
+========================= */
 
 section {
     padding: 55px 20px;
@@ -181,7 +190,9 @@ section {
 }
 
 
-/* Cards */
+/* =========================
+   Cards
+========================= */
 
 .cards {
     display: grid;
@@ -213,7 +224,9 @@ section {
 }
 
 
-/* About */
+/* =========================
+   About
+========================= */
 
 .about {
     background: white;
@@ -228,7 +241,9 @@ section {
 }
 
 
-/* Notice */
+/* =========================
+   Notice
+========================= */
 
 .notice-area {
     background: #eef8f3;
@@ -260,7 +275,27 @@ section {
 }
 
 
-/* Principal */
+/* Notice Loading */
+
+.notice-loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+
+/* Notice Error */
+
+.notice-error {
+    text-align: center;
+    padding: 20px;
+    color: #b00020;
+}
+
+
+/* =========================
+   Principal
+========================= */
 
 .principal-box {
     display: grid;
@@ -299,7 +334,9 @@ section {
 }
 
 
-/* Contact */
+/* =========================
+   Contact
+========================= */
 
 .contact {
     background: #006a4e;
@@ -333,7 +370,9 @@ section {
 }
 
 
-/* Footer */
+/* =========================
+   Footer
+========================= */
 
 footer {
     background: #003d2e;
@@ -348,7 +387,9 @@ footer p {
 }
 
 
-/* Mobile */
+/* =========================
+   Mobile
+========================= */
 
 @media (max-width: 700px) {
 
@@ -388,7 +429,9 @@ footer p {
 <body>
 
 
-<!-- Header -->
+<!-- =========================
+     Header
+========================= -->
 
 <header>
 
@@ -411,7 +454,9 @@ footer p {
 </header>
 
 
-<!-- Navigation -->
+<!-- =========================
+     Navigation
+========================= -->
 
 <nav>
 
@@ -442,7 +487,7 @@ footer p {
         </li>
 
         <li>
-            <a href="login.html">অ্যাডমিন</a>
+            <a href="admin.html">অ্যাডমিন</a>
         </li>
 
     </ul>
@@ -450,7 +495,9 @@ footer p {
 </nav>
 
 
-<!-- Hero -->
+<!-- =========================
+     Hero
+========================= -->
 
 <section class="hero" id="home">
 
@@ -478,7 +525,9 @@ footer p {
 </section>
 
 
-<!-- About -->
+<!-- =========================
+     About
+========================= -->
 
 <section class="about" id="about">
 
@@ -514,7 +563,9 @@ footer p {
 </section>
 
 
-<!-- NOTICE -->
+<!-- =========================
+     NOTICE BOARD
+========================= -->
 
 <section class="notice-area" id="notice">
 
@@ -527,12 +578,8 @@ footer p {
 
         <div id="publicNoticeList">
 
-            <div class="notice">
-
-                <p>
-                    নোটিশ লোড হচ্ছে...
-                </p>
-
+            <div class="notice-loading">
+                নোটিশ লোড হচ্ছে...
             </div>
 
         </div>
@@ -542,7 +589,9 @@ footer p {
 </section>
 
 
-<!-- Principal -->
+<!-- =========================
+     Principal
+========================= -->
 
 <section id="principal">
 
@@ -589,7 +638,9 @@ footer p {
 </section>
 
 
-<!-- Facilities -->
+<!-- =========================
+     Facilities
+========================= -->
 
 <section id="facilities" class="about">
 
@@ -682,7 +733,9 @@ footer p {
 </section>
 
 
-<!-- Goal -->
+<!-- =========================
+     Goal
+========================= -->
 
 <section>
 
@@ -757,7 +810,9 @@ footer p {
 </section>
 
 
-<!-- Contact -->
+<!-- =========================
+     Contact
+========================= -->
 
 <section class="contact" id="contact">
 
@@ -821,7 +876,9 @@ footer p {
 </section>
 
 
-<!-- Footer -->
+<!-- =========================
+     Footer
+========================= -->
 
 <footer>
 
@@ -840,10 +897,9 @@ footer p {
 </footer>
 
 
-
-<!-- ============================== -->
-<!-- FIREBASE PUBLIC NOTICE SYSTEM -->
-<!-- ============================== -->
+<!-- =====================================================
+     🔥 FIREBASE PUBLIC NOTICE SYSTEM
+===================================================== -->
 
 <script type="module">
 
@@ -858,7 +914,9 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-// Firebase Configuration
+// =====================================================
+// 🔥 আপনার দেওয়া Firebase Configuration
+// =====================================================
 
 const firebaseConfig = {
 
@@ -886,25 +944,33 @@ const firebaseConfig = {
 };
 
 
+// =====================================================
 // Firebase চালু
+// =====================================================
 
 const app =
     initializeApp(firebaseConfig);
 
 
-// Firestore
+// =====================================================
+// Firestore চালু
+// =====================================================
 
 const db =
     getFirestore(app);
 
 
-// notices collection
+// =====================================================
+// Notice Collection
+// =====================================================
 
 const noticesRef =
     collection(db, "notices");
 
 
-// Notice area
+// =====================================================
+// Public Notice Container
+// =====================================================
 
 const publicNoticeList =
     document.getElementById(
@@ -912,20 +978,60 @@ const publicNoticeList =
     );
 
 
-// নিরাপদ HTML
+// =====================================================
+// নিরাপদভাবে HTML দেখানো
+// =====================================================
 
 function escapeHTML(text) {
 
     const div =
         document.createElement("div");
 
-    div.textContent = text;
+    div.textContent =
+        text == null ? "" : String(text);
 
     return div.innerHTML;
 }
 
 
-// Firebase থেকে নোটিশ পড়া
+// =====================================================
+// তারিখ তৈরি
+// =====================================================
+
+function formatDate(data) {
+
+    if (data.createdAt) {
+
+        const date =
+            new Date(data.createdAt);
+
+        return date.toLocaleDateString(
+            "bn-BD",
+            {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+
+    }
+
+
+    if (data.date) {
+
+        return data.date;
+
+    }
+
+
+    return "তারিখ উল্লেখ নেই";
+
+}
+
+
+// =====================================================
+// 🔥 Firebase থেকে Live Notice
+// =====================================================
 
 onSnapshot(
 
@@ -941,14 +1047,20 @@ onSnapshot(
         publicNoticeList.innerHTML = "";
 
 
+        // কোনো নোটিশ না থাকলে
+
         if (snapshot.empty) {
 
             publicNoticeList.innerHTML = `
+
                 <div class="notice">
+
                     <p>
                         এখনো কোনো নোটিশ প্রকাশ করা হয়নি।
                     </p>
+
                 </div>
+
             `;
 
             return;
@@ -958,88 +1070,148 @@ onSnapshot(
         const notices = [];
 
 
-        snapshot.forEach(function(item) {
+        // Firebase documents সংগ্রহ
 
-            const data =
-                item.data();
+        snapshot.forEach(
+            function(item) {
 
-
-            notices.push({
-
-                title:
-                    data.title || "",
-
-                description:
-                    data.description || "",
-
-                date:
-                    data.date || "",
-
-                createdAt:
-                    data.createdAt || null
-
-            });
-
-        });
+                const data =
+                    item.data();
 
 
-        // নতুন নোটিশ আগে
+                notices.push({
 
-        notices.sort(function(a, b) {
+                    id:
+                        item.id,
 
-            const timeA =
-                a.createdAt
-                    ? a.createdAt.toMillis()
-                    : 0;
+                    title:
+                        data.title || "নোটিশ",
 
-            const timeB =
-                b.createdAt
-                    ? b.createdAt.toMillis()
-                    : 0;
+                    description:
+                        data.description ||
+                        data.text ||
+                        "",
 
-            return timeB - timeA;
+                    date:
+                        data.date || "",
 
-        });
+                    createdAt:
+                        data.createdAt || 0
 
+                });
 
-        // নোটিশ দেখানো
-
-        notices.forEach(function(notice) {
-
-            const noticeBox =
-                document.createElement("div");
+            }
+        );
 
 
-            noticeBox.className =
-                "notice";
+        // =================================================
+        // নতুন নোটিশ আগে দেখানো
+        // =================================================
+
+        notices.sort(
+            function(a, b) {
+
+                let timeA = 0;
+
+                let timeB = 0;
 
 
-            noticeBox.innerHTML = `
+                if (
+                    typeof a.createdAt ===
+                    "number"
+                ) {
 
-                <strong>
-                    📢 ${escapeHTML(notice.title)}
-                </strong>
+                    timeA =
+                        a.createdAt;
 
-                <p>
-                    ${escapeHTML(notice.description)}
-                </p>
-
-                <small>
-                    প্রকাশের তারিখ:
-                    ${escapeHTML(notice.date)}
-                </small>
-
-            `;
+                }
 
 
-            publicNoticeList.appendChild(
-                noticeBox
-            );
+                if (
+                    typeof b.createdAt ===
+                    "number"
+                ) {
 
-        });
+                    timeB =
+                        b.createdAt;
+
+                }
+
+
+                return timeB - timeA;
+
+            }
+        );
+
+
+        // =================================================
+        // Notice Display
+        // =================================================
+
+        notices.forEach(
+            function(notice) {
+
+                const noticeBox =
+                    document.createElement("div");
+
+
+                noticeBox.className =
+                    "notice";
+
+
+                const title =
+                    escapeHTML(
+                        notice.title
+                    );
+
+
+                const description =
+                    escapeHTML(
+                        notice.description
+                    )
+                    .replace(
+                        /\n/g,
+                        "<br>"
+                    );
+
+
+                const date =
+                    escapeHTML(
+                        formatDate(notice)
+                    );
+
+
+                noticeBox.innerHTML = `
+
+                    <strong>
+                        📢 ${title}
+                    </strong>
+
+                    <p>
+                        ${description}
+                    </p>
+
+                    <small>
+                        প্রকাশের তারিখ:
+                        ${date}
+                    </small>
+
+                `;
+
+
+                publicNoticeList.appendChild(
+                    noticeBox
+                );
+
+            }
+        );
 
     },
 
+
+    // =================================================
+    // Firebase Error
+    // =================================================
 
     function(error) {
 
@@ -1053,11 +1225,14 @@ onSnapshot(
 
             publicNoticeList.innerHTML = `
 
-                <div class="notice">
+                <div class="notice-error">
 
-                    <p>
-                        ❌ নোটিশ লোড করা যাচ্ছে না।
-                    </p>
+                    ❌ নোটিশ লোড করা যাচ্ছে না।
+
+                    <br>
+
+                    Firebase Firestore সংযোগ
+                    অথবা Rules পরীক্ষা করুন।
 
                 </div>
 
@@ -1075,3 +1250,4 @@ onSnapshot(
 </body>
 
 </html>
+```
