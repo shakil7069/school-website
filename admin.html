@@ -1,169 +1,177 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Admin Panel | ইসলামপুর উচ্চ বিদ্যালয়</title>
+<title>Admin Panel | ইসলামপুর উচ্চ বিদ্যালয়</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+*{
+  box-sizing:border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, "Noto Sans Bengali", sans-serif;
-      background: #f1f5f3;
-      color: #222;
-    }
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f3f6f4;
+  color:#222;
+}
 
-    header {
-      background: #176b45;
-      color: white;
-      padding: 18px;
-      text-align: center;
-    }
+header{
+  background:#176b45;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
+header h1{
+  margin:0;
+  font-size:25px;
+}
 
-    header p {
-      margin: 6px 0 0;
-    }
+header p{
+  margin:7px 0 0;
+}
 
-    .container {
-      width: 95%;
-      max-width: 1000px;
-      margin: 25px auto;
-    }
+.container{
+  width:95%;
+  max-width:950px;
+  margin:25px auto;
+}
 
-    .card {
-      background: white;
-      padding: 22px;
-      margin-bottom: 20px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(0,0,0,.08);
-    }
+.card{
+  background:white;
+  padding:22px;
+  margin-bottom:20px;
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
 
-    h2 {
-      color: #176b45;
-      margin-top: 0;
-    }
+h2{
+  color:#176b45;
+  margin-top:0;
+}
 
-    input,
-    textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0 15px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
+label{
+  display:block;
+  margin-bottom:5px;
+  font-weight:bold;
+}
 
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
+input,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  margin-bottom:15px;
+  font-size:16px;
+}
 
-    button {
-      border: 0;
-      border-radius: 7px;
-      padding: 11px 18px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: bold;
-    }
+textarea{
+  min-height:140px;
+  resize:vertical;
+}
 
-    .add-btn {
-      background: #176b45;
-      color: white;
-    }
+button{
+  border:0;
+  border-radius:7px;
+  padding:11px 18px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
 
-    .add-btn:hover {
-      background: #104d33;
-    }
+.login-btn,
+.publish-btn{
+  background:#176b45;
+  color:white;
+}
 
-    .logout-btn {
-      background: #c62828;
-      color: white;
-      float: right;
-    }
+.login-btn:hover,
+.publish-btn:hover{
+  background:#104d33;
+}
 
-    .delete-btn {
-      background: #d32f2f;
-      color: white;
-      margin-top: 10px;
-    }
+.logout-btn{
+  background:#d32f2f;
+  color:white;
+  float:right;
+}
 
-    .notice {
-      border: 1px solid #ddd;
-      border-left: 5px solid #176b45;
-      padding: 15px;
-      margin-bottom: 15px;
-      border-radius: 7px;
-      background: #fafafa;
-    }
+.website-btn{
+  display:inline-block;
+  background:#176b45;
+  color:white;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:7px;
+}
 
-    .notice h3 {
-      margin: 0 0 8px;
-      color: #176b45;
-    }
+.notice{
+  border-left:5px solid #176b45;
+  background:#fafafa;
+  padding:16px;
+  margin-bottom:15px;
+  border-radius:7px;
+}
 
-    .notice-date {
-      color: #777;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
+.notice h3{
+  margin:0 0 8px;
+  color:#176b45;
+}
 
-    #message {
-      padding: 10px;
-      margin-bottom: 15px;
-      border-radius: 6px;
-      display: none;
-    }
+.notice-date{
+  color:#777;
+  font-size:14px;
+  margin-bottom:10px;
+}
 
-    .success {
-      background: #dff5e7;
-      color: #176b45;
-    }
+.delete-btn{
+  background:#d32f2f;
+  color:white;
+  margin-top:12px;
+}
 
-    .error {
-      background: #ffe0e0;
-      color: #b00020;
-    }
+.message{
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:15px;
+  display:none;
+}
 
-    #adminPanel {
-      display: none;
-    }
+.success{
+  background:#dff5e7;
+  color:#176b45;
+}
 
-    .topbar {
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
+.error{
+  background:#ffe0e0;
+  color:#b00020;
+}
 
-    .website-btn {
-      background: #176b45;
-      color: white;
-      text-decoration: none;
-      padding: 10px 15px;
-      border-radius: 7px;
-      display: inline-block;
-    }
+#adminPanel{
+  display:none;
+}
 
-    @media(max-width:600px) {
-      header h1 {
-        font-size: 20px;
-      }
+.topbar{
+  overflow:hidden;
+}
 
-      .logout-btn {
-        float: none;
-        margin-top: 10px;
-      }
-    }
-  </style>
+@media(max-width:600px){
+
+  header h1{
+    font-size:20px;
+  }
+
+  .logout-btn{
+    float:none;
+    margin-top:10px;
+  }
+
+}
+</style>
 </head>
 
 <body>
@@ -180,9 +188,10 @@
 
     <h2>🔐 Admin Login</h2>
 
-    <div id="loginMessage"></div>
+    <div id="loginMessage" class="message"></div>
 
     <label>ই-মেইল</label>
+
     <input
       type="email"
       id="email"
@@ -190,13 +199,16 @@
     >
 
     <label>পাসওয়ার্ড</label>
+
     <input
       type="password"
       id="password"
       placeholder="Password"
     >
 
-    <button class="add-btn" id="loginBtn">
+    <button
+      class="login-btn"
+      id="loginBtn">
       লগইন
     </button>
 
@@ -208,30 +220,34 @@
 
     <div class="card topbar">
 
-      <a class="website-btn" href="index.html">
+      <a
+        href="index.html"
+        class="website-btn">
         🌐 ওয়েবসাইট
       </a>
 
-      <button class="logout-btn" id="logoutBtn">
+      <button
+        class="logout-btn"
+        id="logoutBtn">
         Logout
       </button>
 
     </div>
 
 
-    <!-- ADD NOTICE -->
+    <!-- NEW NOTICE -->
     <div class="card">
 
-      <h2>📢 নতুন নোটিশ প্রকাশ করুন</h2>
+      <h2>📢 নতুন নোটিশ প্রকাশ</h2>
 
-      <div id="message"></div>
+      <div id="message" class="message"></div>
 
       <label>নোটিশের শিরোনাম</label>
 
       <input
         type="text"
         id="noticeTitle"
-        placeholder="যেমন: বার্ষিক পরীক্ষার সময়সূচি"
+        placeholder="নোটিশের শিরোনাম লিখুন"
       >
 
       <label>নোটিশের বিস্তারিত</label>
@@ -241,17 +257,19 @@
         placeholder="নোটিশের বিস্তারিত লিখুন..."
       ></textarea>
 
-      <button class="add-btn" id="addNoticeBtn">
+      <button
+        class="publish-btn"
+        id="addNoticeBtn">
         📢 নোটিশ প্রকাশ করুন
       </button>
 
     </div>
 
 
-    <!-- ALL NOTICES -->
+    <!-- NOTICE LIST -->
     <div class="card">
 
-      <h2>📋 সকল নোটিশ</h2>
+      <h2>📋 প্রকাশিত সকল নোটিশ</h2>
 
       <div id="noticeList">
         নোটিশ লোড হচ্ছে...
@@ -266,395 +284,478 @@
 
 <script type="module">
 
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    deleteDoc,
-    doc,
-    query,
-    orderBy,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  doc,
+  query,
+  orderBy,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 
-  // ======================================
-  // আপনার Firebase Configuration
-  // ======================================
+// =================================================
+// 🔥 FIREBASE CONFIG
+// =================================================
+// Firebase Console থেকে আপনার আসল config এখানে বসাবেন
+// =================================================
 
-  const firebaseConfig = {
+const firebaseConfig = {
 
-    apiKey: "আপনার_API_KEY",
+  apiKey: "আপনার_API_KEY",
 
-    authDomain: "আপনার_PROJECT_ID.firebaseapp.com",
+  authDomain: "আপনার_PROJECT_ID.firebaseapp.com",
 
-    projectId: "আপনার_PROJECT_ID",
+  projectId: "আপনার_PROJECT_ID",
 
-    storageBucket: "আপনার_PROJECT_ID.firebasestorage.app",
+  storageBucket: "আপনার_PROJECT_ID.firebasestorage.app",
 
-    messagingSenderId: "আপনার_MESSAGING_SENDER_ID",
+  messagingSenderId: "আপনার_MESSAGING_SENDER_ID",
 
-    appId: "আপনার_APP_ID"
+  appId: "আপনার_APP_ID"
 
-  };
+};
 
 
-  // Firebase চালু
-  const app = initializeApp(firebaseConfig);
+// Firebase শুরু
+const app = initializeApp(firebaseConfig);
 
-  const auth = getAuth(app);
+const auth = getAuth(app);
 
-  const db = getFirestore(app);
+const db = getFirestore(app);
 
 
-  // ======================================
-  // HTML Elements
-  // ======================================
+// HTML elements
+const loginPanel =
+document.getElementById("loginPanel");
 
-  const loginPanel =
-    document.getElementById("loginPanel");
+const adminPanel =
+document.getElementById("adminPanel");
 
-  const adminPanel =
-    document.getElementById("adminPanel");
+const loginBtn =
+document.getElementById("loginBtn");
 
-  const loginBtn =
-    document.getElementById("loginBtn");
+const logoutBtn =
+document.getElementById("logoutBtn");
 
-  const logoutBtn =
-    document.getElementById("logoutBtn");
+const addNoticeBtn =
+document.getElementById("addNoticeBtn");
 
-  const addNoticeBtn =
-    document.getElementById("addNoticeBtn");
+const noticeList =
+document.getElementById("noticeList");
 
-  const noticeList =
-    document.getElementById("noticeList");
 
-  const loginMessage =
-    document.getElementById("loginMessage");
+// =================================================
+// LOGIN
+// =================================================
 
-  const message =
-    document.getElementById("message");
+loginBtn.addEventListener("click", async () => {
 
+  const email =
+  document.getElementById("email").value.trim();
 
-  // ======================================
-  // Login
-  // ======================================
+  const password =
+  document.getElementById("password").value;
 
-  loginBtn.addEventListener("click", async () => {
 
-    const email =
-      document.getElementById("email").value.trim();
+  if(!email || !password){
 
-    const password =
-      document.getElementById("password").value;
+    showLoginMessage(
+      "ই-মেইল এবং পাসওয়ার্ড দিন।",
+      "error"
+    );
 
-    if (!email || !password) {
+    return;
+  }
 
-      showLoginMessage(
-        "ই-মেইল এবং পাসওয়ার্ড দিন।",
-        "error"
-      );
 
-      return;
-    }
+  loginBtn.disabled = true;
 
-    try {
+  loginBtn.innerText = "লগইন হচ্ছে...";
 
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
 
-    } catch (error) {
+  try{
 
-      console.error(error);
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-      showLoginMessage(
-        "User ID অথবা Password ভুল।",
-        "error"
-      );
+  }
 
-    }
+  catch(error){
 
-  });
+    console.error(error);
 
-
-  // ======================================
-  // Authentication Check
-  // ======================================
-
-  onAuthStateChanged(auth, (user) => {
-
-    if (user) {
-
-      loginPanel.style.display = "none";
-
-      adminPanel.style.display = "block";
-
-      loadNotices();
-
-    } else {
-
-      loginPanel.style.display = "block";
-
-      adminPanel.style.display = "none";
-
-    }
-
-  });
-
-
-  // ======================================
-  // Logout
-  // ======================================
-
-  logoutBtn.addEventListener("click", async () => {
-
-    await signOut(auth);
-
-  });
-
-
-  // ======================================
-  // Add Notice
-  // ======================================
-
-  addNoticeBtn.addEventListener("click", async () => {
-
-    const title =
-      document.getElementById("noticeTitle")
-      .value.trim();
-
-    const text =
-      document.getElementById("noticeText")
-      .value.trim();
-
-
-    if (!title || !text) {
-
-      showMessage(
-        "নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
-        "error"
-      );
-
-      return;
-
-    }
-
-
-    addNoticeBtn.disabled = true;
-
-    addNoticeBtn.innerText =
-      "প্রকাশ হচ্ছে...";
-
-
-    try {
-
-      await addDoc(
-        collection(db, "notices"),
-        {
-
-          title: title,
-
-          text: text,
-
-          date: serverTimestamp(),
-
-          createdAt: Date.now()
-
-        }
-      );
-
-
-      document.getElementById("noticeTitle")
-        .value = "";
-
-      document.getElementById("noticeText")
-        .value = "";
-
-
-      showMessage(
-        "✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
-        "success"
-      );
-
-
-      await loadNotices();
-
-
-    } catch (error) {
-
-      console.error(error);
-
-      showMessage(
-        "নোটিশ প্রকাশ করা যায়নি। Firebase Rules পরীক্ষা করুন।",
-        "error"
-      );
-
-    }
-
-
-    addNoticeBtn.disabled = false;
-
-    addNoticeBtn.innerText =
-      "📢 নোটিশ প্রকাশ করুন";
-
-  });
-
-
-  // ======================================
-  // Load Notices
-  // ======================================
-
-  async function loadNotices() {
-
-    noticeList.innerHTML =
-      "নোটিশ লোড হচ্ছে...";
-
-
-    try {
-
-      const q = query(
-        collection(db, "notices"),
-        orderBy("createdAt", "desc")
-      );
-
-
-      const snapshot =
-        await getDocs(q);
-
-
-      if (snapshot.empty) {
-
-        noticeList.innerHTML =
-          "<p>এখনও কোনো নোটিশ প্রকাশ করা হয়নি।</p>";
-
-        return;
-
-      }
-
-
-      noticeList.innerHTML = "";
-
-
-      snapshot.forEach((item) => {
-
-        const data = item.data();
-
-        const div =
-          document.createElement("div");
-
-        div.className = "notice";
-
-
-        const date =
-          data.createdAt
-            ? new Date(data.createdAt)
-                .toLocaleString("bn-BD")
-            : "তারিখ নেই";
-
-
-        div.innerHTML = `
-
-          <h3>
-            ${escapeHTML(data.title || "")}
-          </h3>
-
-          <div class="notice-date">
-            প্রকাশের সময়: ${date}
-          </div>
-
-          <div>
-            ${escapeHTML(data.text || "")
-              .replace(/\n/g, "<br>")}
-          </div>
-
-          <button
-            class="delete-btn"
-            data-id="${item.id}">
-            🗑️ নোটিশ মুছুন
-          </button>
-
-        `;
-
-
-        const deleteButton =
-          div.querySelector(".delete-btn");
-
-
-        deleteButton.addEventListener(
-          "click",
-          () => deleteNotice(item.id)
-        );
-
-
-        noticeList.appendChild(div);
-
-      });
-
-
-    } catch (error) {
-
-      console.error(error);
-
-      noticeList.innerHTML =
-        "<p>নোটিশ লোড করা যাচ্ছে না। Firebase Firestore Rules পরীক্ষা করুন।</p>";
-
-    }
+    showLoginMessage(
+      "User ID অথবা Password ভুল।",
+      "error"
+    );
 
   }
 
 
-  // ======================================
-  // Delete Notice
-  // ======================================
+  loginBtn.disabled = false;
 
-  async function deleteNotice(id) {
+  loginBtn.innerText = "লগইন";
 
-    const confirmDelete =
-      confirm(
-        "আপনি কি এই নোটিশটি মুছে ফেলতে চান?"
+});
+
+
+// =================================================
+// AUTH CHECK
+// =================================================
+
+onAuthStateChanged(auth,(user)=>{
+
+  if(user){
+
+    loginPanel.style.display="none";
+
+    adminPanel.style.display="block";
+
+    loadNotices();
+
+  }
+
+  else{
+
+    loginPanel.style.display="block";
+
+    adminPanel.style.display="none";
+
+  }
+
+});
+
+
+// =================================================
+// LOGOUT
+// =================================================
+
+logoutBtn.addEventListener("click",async()=>{
+
+  await signOut(auth);
+
+});
+
+
+// =================================================
+// ADD NOTICE
+// =================================================
+
+addNoticeBtn.addEventListener("click",async()=>{
+
+  const title =
+  document.getElementById("noticeTitle")
+  .value.trim();
+
+  const text =
+  document.getElementById("noticeText")
+  .value.trim();
+
+
+  if(!title || !text){
+
+    showMessage(
+      "নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
+      "error"
+    );
+
+    return;
+  }
+
+
+  addNoticeBtn.disabled=true;
+
+  addNoticeBtn.innerText=
+  "প্রকাশ হচ্ছে...";
+
+
+  try{
+
+    await addDoc(
+      collection(db,"notices"),
+      {
+
+        title:title,
+
+        text:text,
+
+        createdAt:Date.now(),
+
+        timestamp:serverTimestamp()
+
+      }
+    );
+
+
+    document.getElementById("noticeTitle")
+    .value="";
+
+    document.getElementById("noticeText")
+    .value="";
+
+
+    showMessage(
+      "✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
+      "success"
+    );
+
+
+    await loadNotices();
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    showMessage(
+      "❌ নোটিশ প্রকাশ করা যায়নি। Firebase Rules পরীক্ষা করুন।",
+      "error"
+    );
+
+  }
+
+
+  addNoticeBtn.disabled=false;
+
+  addNoticeBtn.innerText=
+  "📢 নোটিশ প্রকাশ করুন";
+
+});
+
+
+// =================================================
+// LOAD ALL NOTICES
+// =================================================
+
+async function loadNotices(){
+
+  noticeList.innerHTML=
+  "<p>নোটিশ লোড হচ্ছে...</p>";
+
+
+  try{
+
+    const q=query(
+      collection(db,"notices"),
+      orderBy("createdAt","desc")
+    );
+
+
+    const snapshot=
+    await getDocs(q);
+
+
+    if(snapshot.empty){
+
+      noticeList.innerHTML=
+      "<p>এখনও কোনো নোটিশ প্রকাশ করা হয়নি।</p>";
+
+      return;
+    }
+
+
+    noticeList.innerHTML="";
+
+
+    snapshot.forEach((item)=>{
+
+      const data=item.data();
+
+
+      const div=
+      document.createElement("div");
+
+      div.className="notice";
+
+
+      const date=data.createdAt
+      ? new Date(data.createdAt)
+        .toLocaleString("bn-BD")
+      : "তারিখ নেই";
+
+
+      div.innerHTML=`
+
+        <h3>
+          ${escapeHTML(data.title || "")}
+        </h3>
+
+        <div class="notice-date">
+          প্রকাশের সময়: ${date}
+        </div>
+
+        <div>
+          ${escapeHTML(data.text || "")
+          .replace(/\n/g,"<br>")}
+        </div>
+
+        <button
+          class="delete-btn">
+          🗑️ নোটিশ মুছুন
+        </button>
+
+      `;
+
+
+      div
+      .querySelector(".delete-btn")
+      .addEventListener(
+        "click",
+        ()=>deleteNotice(item.id)
       );
 
 
-    if (!confirmDelete) return;
+      noticeList.appendChild(div);
+
+    });
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    noticeList.innerHTML=`
+      <p style="color:red;">
+        নোটিশ লোড করা যাচ্ছে না।
+        Firebase Firestore Rules পরীক্ষা করুন।
+      </p>
+    `;
+
+  }
+
+}
 
 
-    try {
+// =================================================
+// DELETE NOTICE
+// =================================================
 
-      await deleteDoc(
-        doc(db, "notices", id)
-      );
+async function deleteNotice(id){
 
-
-      showMessage(
-        "✅ নোটিশ মুছে ফেলা হয়েছে।",
-        "success"
-      );
-
-
-      loadNotices();
+  const confirmDelete=
+  confirm(
+    "আপনি কি এই নোটিশটি মুছে ফেলতে চান?"
+  );
 
 
-    } catch (error) {
+  if(!confirmDelete)return;
 
-      console.error(error);
 
-      showMessage(
-        "নোটিশ মুছে ফেলা যায়নি।",
-        "error"
-      );
+  try{
 
-   
+    await deleteDoc(
+      doc(db,"notices",id)
+    );
+
+
+    showMessage(
+      "✅ নোটিশ মুছে ফেলা হয়েছে।",
+      "success"
+    );
+
+
+    loadNotices();
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    showMessage(
+      "❌ নোটিশ মুছে ফেলা যায়নি।",
+      "error"
+    );
+
+  }
+
+}
+
+
+// =================================================
+// MESSAGE
+// =================================================
+
+function showMessage(text,type){
+
+  const box=
+  document.getElementById("message");
+
+  box.innerText=text;
+
+  box.className=
+  "message "+type;
+
+  box.style.display="block";
+
+
+  setTimeout(()=>{
+
+    box.style.display="none";
+
+  },4000);
+
+}
+
+
+function showLoginMessage(text,type){
+
+  const box=
+  document.getElementById("loginMessage");
+
+  box.innerText=text;
+
+  box.className=
+  "message "+type;
+
+  box.style.display="block";
+
+}
+
+
+// =================================================
+// SECURITY
+// =================================================
+
+function escapeHTML(value){
+
+  return String(value)
+
+  .replace(/&/g,"&amp;")
+
+  .replace(/</g,"&lt;")
+
+  .replace(/>/g,"&gt;")
+
+  .replace(/"/g,"&quot;")
+
+  .replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+</html>
+```
