@@ -1,6 +1,4 @@
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
     getFirestore,
@@ -12,9 +10,10 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// ===============================
-// Firebase Configuration
-// ===============================
+
+// ==============================
+// FIREBASE CONFIG
+// ==============================
 
 const firebaseConfig = {
     apiKey: "AIzaSyA2wlnF8xt0mg9xu0-5-MK3tFWNrnSnZ6s",
@@ -26,19 +25,20 @@ const firebaseConfig = {
     measurementId: "G-0JN0NZ0LEG"
 };
 
+
 // Firebase চালু
 const app = initializeApp(firebaseConfig);
 
 // Firestore চালু
 const db = getFirestore(app);
 
-// Notices collection
+// notices collection
 const noticesRef = collection(db, "notices");
 
 
-// ===============================
-// Admin Login Check
-// ===============================
+// ==============================
+// LOGIN CHECK
+// ==============================
 
 const isLoggedIn = sessionStorage.getItem("adminLoggedIn");
 
@@ -47,9 +47,9 @@ if (isLoggedIn !== "true") {
 }
 
 
-// ===============================
-// Admin Information
-// ===============================
+// ==============================
+// ADMIN INFORMATION
+// ==============================
 
 const userName = document.getElementById("userName");
 const userRole = document.getElementById("userRole");
@@ -69,9 +69,9 @@ if (userEmail) {
 }
 
 
-// ===============================
-// Logout
-// ===============================
+// ==============================
+// LOGOUT
+// ==============================
 
 const logoutBtn = document.getElementById("logoutBtn");
 
@@ -84,13 +84,15 @@ if (logoutBtn) {
         sessionStorage.removeItem("adminLoggedIn");
 
         window.location.href = "login.html";
+
     });
+
 }
 
 
-// ===============================
-// Notice Elements
-// ===============================
+// ==============================
+// NOTICE ELEMENTS
+// ==============================
 
 const noticeForm = document.getElementById("noticeForm");
 const noticeTitle = document.getElementById("noticeTitle");
@@ -98,9 +100,9 @@ const noticeDescription = document.getElementById("noticeDescription");
 const noticeList = document.getElementById("noticeList");
 
 
-// ===============================
-// HTML নিরাপত্তা
-// ===============================
+// ==============================
+// HTML SECURITY
+// ==============================
 
 function escapeHTML(text) {
 
@@ -112,9 +114,9 @@ function escapeHTML(text) {
 }
 
 
-// ===============================
-// Notice Display
-// ===============================
+// ==============================
+// SHOW NOTICES
+// ==============================
 
 function displayNotices(snapshot) {
 
@@ -123,6 +125,7 @@ function displayNotices(snapshot) {
     }
 
     noticeList.innerHTML = "";
+
 
     if (snapshot.empty) {
 
@@ -138,16 +141,17 @@ function displayNotices(snapshot) {
 
     const notices = [];
 
-    snapshot.forEach(function (documentSnapshot) {
 
-        const data = documentSnapshot.data();
+    snapshot.forEach(function (item) {
+
+        const data = item.data();
 
         notices.push({
-            id: documentSnapshot.id,
+            id: item.id,
             title: data.title || "",
             description: data.description || "",
             date: data.date || "",
-            createdAt: data.createdAt
+            createdAt: data.createdAt || null
         });
 
     });
@@ -156,23 +160,29 @@ function displayNotices(snapshot) {
     // নতুন নোটিশ আগে
     notices.sort(function (a, b) {
 
-        const aTime = a.createdAt
-            ? a.createdAt.toMillis()
-            : 0;
+        let timeA = 0;
+        let timeB = 0;
 
-        const bTime = b.createdAt
-            ? b.createdAt.toMillis()
-            : 0;
+        if (a.createdAt) {
+            timeA = a.createdAt.toMillis();
+        }
 
-        return bTime - aTime;
+        if (b.createdAt) {
+            timeB = b.createdAt.toMillis();
+        }
+
+        return timeB - timeA;
+
     });
 
 
     notices.forEach(function (notice) {
 
-        const noticeBox = document.createElement("div");
+        const noticeBox =
+            document.createElement("div");
 
         noticeBox.className = "notice";
+
 
         noticeBox.innerHTML = `
             <h3>
@@ -197,11 +207,14 @@ function displayNotices(snapshot) {
             </button>
         `;
 
+
         noticeList.appendChild(noticeBox);
+
     });
 
 
-    // Delete buttons
+    // DELETE BUTTON
+
     const deleteButtons =
         document.querySelectorAll(".delete-notice");
 
@@ -210,11 +223,13 @@ function displayNotices(snapshot) {
 
         button.addEventListener("click", async function () {
 
-            const noticeId = button.dataset.id;
+            const noticeId =
+                button.getAttribute("data-id");
 
-            const confirmDelete = confirm(
-                "আপনি কি এই নোটিশটি মুছে ফেলতে চান?"
-            );
+
+            const confirmDelete =
+                confirm("আপনি কি এই নোটিশটি মুছে ফেলতে চান?");
+
 
             if (!confirmDelete) {
                 return;
@@ -227,25 +242,30 @@ function displayNotices(snapshot) {
                     doc(db, "notices", noticeId)
                 );
 
+
                 if (statusMessage) {
 
                     statusMessage.textContent =
                         "✅ নোটিশ সফলভাবে মুছে ফেলা হয়েছে।";
+
                 }
+
 
             } catch (error) {
 
                 console.error(error);
 
+                alert(
+                    "নোটিশ মুছতে সমস্যা হয়েছে।"
+                );
+
                 if (statusMessage) {
 
                     statusMessage.textContent =
                         "❌ নোটিশ মুছতে সমস্যা হয়েছে।";
+
                 }
 
-                alert(
-                    "নোটিশ মুছতে সমস্যা হয়েছে। Firebase Rules পরীক্ষা করুন।"
-                );
             }
 
         });
@@ -255,37 +275,43 @@ function displayNotices(snapshot) {
 }
 
 
-// ===============================
-// Firebase থেকে Notice দেখা
-// ===============================
+// ==============================
+// FIREBASE NOTICE LISTENER
+// ==============================
 
 onSnapshot(
+
     noticesRef,
+
     function (snapshot) {
 
         displayNotices(snapshot);
 
     },
+
     function (error) {
 
         console.error(
-            "Firestore Error:",
+            "Firebase Error:",
             error
         );
+
 
         if (statusMessage) {
 
             statusMessage.textContent =
                 "❌ Firebase থেকে নোটিশ লোড করা যাচ্ছে না।";
+
         }
 
     }
+
 );
 
 
-// ===============================
-// Add Notice
-// ===============================
+// ==============================
+// ADD NOTICE
+// ==============================
 
 if (noticeForm) {
 
@@ -313,8 +339,8 @@ if (noticeForm) {
             }
 
 
-            // বর্তমান তারিখ
             const now = new Date();
+
 
             const date =
                 now.toLocaleDateString(
@@ -329,6 +355,8 @@ if (noticeForm) {
 
             try {
 
+                // Firebase-এ নোটিশ সংরক্ষণ
+
                 await addDoc(
                     noticesRef,
                     {
@@ -341,13 +369,15 @@ if (noticeForm) {
 
 
                 // Form পরিষ্কার
+
                 noticeForm.reset();
 
 
                 if (statusMessage) {
 
                     statusMessage.textContent =
-                        "✅ নোটিশ সফলভাবে Firebase-এ প্রকাশ করা হয়েছে।";
+                        "✅ নোটিশ সফলভাবে প্রকাশ করা হয়েছে।";
+
                 }
 
 
@@ -363,12 +393,14 @@ if (noticeForm) {
 
                     statusMessage.textContent =
                         "❌ নোটিশ প্রকাশ করা যায়নি।";
+
                 }
 
 
                 alert(
                     "নোটিশ প্রকাশ করতে সমস্যা হয়েছে। Firebase Firestore Rules পরীক্ষা করুন।"
                 );
+
             }
 
         }
