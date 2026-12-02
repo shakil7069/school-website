@@ -1,328 +1,418 @@
 <!DOCTYPE html>
 <html lang="bn">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ইসলামপুর উচ্চ বিদ্যালয় | নাঙ্গলকোট, কুমিল্লা</title>
+<meta charset="UTF-8">
 
-    <meta name="description"
-          content="ইসলামপুর উচ্চ বিদ্যালয়, নাঙ্গলকোট, কুমিল্লা - বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>ইসলামপুর উচ্চ বিদ্যালয় | নাঙ্গলকোট, কুমিল্লা</title>
 
-        body {
-            font-family: Arial, "Noto Sans Bengali", sans-serif;
-            background: #f4f8f6;
-            color: #222;
-            line-height: 1.7;
-        }
+<meta name="description"
+      content="ইসলামপুর উচ্চ বিদ্যালয়, নাঙ্গলকোট, কুমিল্লা - বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট">
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #006a4e, #00875f);
-            color: white;
-            padding: 25px 15px;
-            text-align: center;
-        }
 
-        .school-logo {
-            width: 90px;
-            height: 90px;
-            margin: auto;
-            border-radius: 50%;
-            background: white;
-            color: #006a4e;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 42px;
-            font-weight: bold;
-            border: 4px solid #fff;
-        }
+<style>
 
-        header h1 {
-            margin-top: 12px;
-            font-size: 32px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header p {
-            font-size: 17px;
-            margin-top: 5px;
-        }
 
-        /* Navigation */
-        nav {
-            background: #004d3a;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+body {
+    font-family: Arial, "Noto Sans Bengali", sans-serif;
+    background: #f4f8f6;
+    color: #222;
+    line-height: 1.7;
+}
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 14px 18px;
-            display: block;
-            font-weight: bold;
-        }
+/* Header */
 
-        nav a:hover {
-            background: #00765a;
-        }
+header {
+    background: linear-gradient(135deg, #006a4e, #00875f);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
 
-        /* Hero */
-        .hero {
-            min-height: 400px;
-            background:
-                linear-gradient(rgba(0, 80, 60, 0.75),
-                rgba(0, 80, 60, 0.75)),
-                url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80");
 
-            background-size: cover;
-            background-position: center;
+.school-logo {
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    border-radius: 50%;
+    background: white;
+    color: #006a4e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    border: 4px solid white;
+}
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
 
-            text-align: center;
-            color: white;
-            padding: 40px 20px;
-        }
+header h1 {
+    margin-top: 12px;
+    font-size: 32px;
+}
 
-        .hero-content {
-            max-width: 850px;
-        }
 
-        .hero h2 {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
+header p {
+    font-size: 17px;
+    margin-top: 5px;
+}
 
-        .hero p {
-            font-size: 20px;
-            margin-bottom: 25px;
-        }
 
-        .btn {
-            display: inline-block;
-            background: #16a05d;
-            color: white;
-            text-decoration: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            font-weight: bold;
-            margin: 5px;
-        }
+/* Navigation */
 
-        .btn:hover {
-            background: #0d824b;
-        }
+nav {
+    background: #004d3a;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-        /* Sections */
-        section {
-            padding: 55px 20px;
-        }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
 
-        .section-title {
-            text-align: center;
-            color: #006a4e;
-            font-size: 30px;
-            margin-bottom: 35px;
-        }
 
-        /* Cards */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 18px;
+    display: block;
+    font-weight: bold;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            text-align: center;
-        }
 
-        .card h3 {
-            color: #006a4e;
-            margin-bottom: 10px;
-        }
+nav a:hover {
+    background: #00765a;
+}
 
-        .icon {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
 
-        /* About */
-        .about {
-            background: white;
-        }
+/* Hero */
 
-        .about-box {
-            max-width: 900px;
-            margin: auto;
-            text-align: center;
-            font-size: 18px;
-        }
+.hero {
+    min-height: 400px;
 
-        /* Notice */
-        .notice-area {
-            background: #eef8f3;
-        }
+    background:
+        linear-gradient(
+            rgba(0,80,60,0.75),
+            rgba(0,80,60,0.75)
+        ),
+        url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80");
 
-        .notice {
-            background: white;
-            padding: 18px;
-            margin-bottom: 12px;
-            border-left: 5px solid #00875f;
-            border-radius: 6px;
-        }
+    background-size: cover;
+    background-position: center;
 
-        .notice strong {
-            color: #006a4e;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        /* Principal */
-        .principal-box {
-            display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 30px;
-            align-items: center;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
 
-        .principal-photo {
-            width: 180px;
-            height: 180px;
-            background: #dff3eb;
-            border-radius: 50%;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 65px;
-        }
 
-        .principal-text h3 {
-            color: #006a4e;
-            font-size: 25px;
-            margin-bottom: 10px;
-        }
+.hero-content {
+    max-width: 850px;
+}
 
-        /* Contact */
-        .contact {
-            background: #006a4e;
-            color: white;
-        }
 
-        .contact .section-title {
-            color: white;
-        }
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
 
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
 
-        .contact-card {
-            background: rgba(255,255,255,0.1);
-            padding: 25px;
-            border-radius: 10px;
-            text-align: center;
-        }
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
 
-        .contact-card h3 {
-            margin-bottom: 8px;
-        }
 
-        /* Footer */
-        footer {
-            background: #003d2e;
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-        }
+.btn {
+    display: inline-block;
+    background: #16a05d;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 5px;
+}
 
-        footer p {
-            margin: 5px 0;
-        }
 
-        /* Mobile */
-        @media (max-width: 700px) {
+.btn:hover {
+    background: #0d824b;
+}
 
-            header h1 {
-                font-size: 25px;
-            }
 
-            .hero {
-                min-height: 350px;
-            }
+/* Sections */
 
-            .hero h2 {
-                font-size: 30px;
-            }
+section {
+    padding: 55px 20px;
+}
 
-            .hero p {
-                font-size: 17px;
-            }
 
-            nav a {
-                padding: 10px 12px;
-                font-size: 14px;
-            }
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
 
-            .principal-box {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-        }
-    </style>
+
+.section-title {
+    text-align: center;
+    color: #006a4e;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+
+.card h3 {
+    color: #006a4e;
+    margin-bottom: 10px;
+}
+
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+
+/* About */
+
+.about {
+    background: white;
+}
+
+
+.about-box {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+/* Notice */
+
+.notice-area {
+    background: #eef8f3;
+}
+
+
+.notice {
+    background: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-left: 5px solid #00875f;
+    border-radius: 6px;
+}
+
+
+.notice h3,
+.notice strong {
+    color: #006a4e;
+}
+
+
+.notice p {
+    margin-top: 7px;
+}
+
+
+.notice small {
+    color: #666;
+}
+
+
+/* Principal */
+
+.principal-box {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 30px;
+    align-items: center;
+
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+.principal-photo {
+    width: 180px;
+    height: 180px;
+    background: #dff3eb;
+    border-radius: 50%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 65px;
+}
+
+
+.principal-text h3 {
+    color: #006a4e;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+
+/* Contact */
+
+.contact {
+    background: #006a4e;
+    color: white;
+}
+
+
+.contact .section-title {
+    color: white;
+}
+
+
+.contact-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+
+.contact-card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+.contact-card h3 {
+    margin-bottom: 8px;
+}
+
+
+/* Footer */
+
+footer {
+    background: #003d2e;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+
+footer p {
+    margin: 5px 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    nav a {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .principal-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+}
+
+</style>
+
 </head>
+
 
 <body>
 
+
 <!-- Header -->
+
 <header>
 
     <div class="school-logo">
         ই
     </div>
 
-    <h1>ইসলামপুর উচ্চ বিদ্যালয়</h1>
+    <h1>
+        ইসলামপুর উচ্চ বিদ্যালয়
+    </h1>
 
-    <p>নাঙ্গলকোট, কুমিল্লা</p>
+    <p>
+        নাঙ্গলকোট, কুমিল্লা
+    </p>
 
-    <p>শিক্ষাই জাতির মেরুদণ্ড</p>
+    <p>
+        শিক্ষাই জাতির মেরুদণ্ড
+    </p>
 
 </header>
 
 
 <!-- Navigation -->
+
 <nav>
 
     <ul>
@@ -361,11 +451,14 @@
 
 
 <!-- Hero -->
+
 <section class="hero" id="home">
 
     <div class="hero-content">
 
-        <h2>ইসলামপুর উচ্চ বিদ্যালয়ে স্বাগতম</h2>
+        <h2>
+            ইসলামপুর উচ্চ বিদ্যালয়ে স্বাগতম
+        </h2>
 
         <p>
             জ্ঞান, নৈতিকতা ও আদর্শ শিক্ষার মাধ্যমে
@@ -386,6 +479,7 @@
 
 
 <!-- About -->
+
 <section class="about" id="about">
 
     <div class="container">
@@ -397,18 +491,20 @@
         <div class="about-box">
 
             <p>
-                ইসলামপুর উচ্চ বিদ্যালয় নাঙ্গলকোট, কুমিল্লায় অবস্থিত
-                একটি শিক্ষা প্রতিষ্ঠান। শিক্ষার্থীদের জ্ঞান, দক্ষতা,
-                নৈতিকতা ও মানবিক মূল্যবোধে সমৃদ্ধ করে গড়ে তোলাই
+                ইসলামপুর উচ্চ বিদ্যালয় নাঙ্গলকোট,
+                কুমিল্লায় অবস্থিত একটি শিক্ষা প্রতিষ্ঠান।
+                শিক্ষার্থীদের জ্ঞান, দক্ষতা, নৈতিকতা ও
+                মানবিক মূল্যবোধে সমৃদ্ধ করে গড়ে তোলাই
                 আমাদের প্রধান উদ্দেশ্য।
             </p>
 
             <br>
 
             <p>
-                আধুনিক ও মানসম্মত শিক্ষার পাশাপাশি শিক্ষার্থীদের
-                সৃজনশীলতা, খেলাধুলা এবং সহশিক্ষামূলক কার্যক্রমে
-                অংশগ্রহণের সুযোগ তৈরি করা আমাদের অন্যতম লক্ষ্য।
+                আধুনিক ও মানসম্মত শিক্ষার পাশাপাশি
+                শিক্ষার্থীদের সৃজনশীলতা, খেলাধুলা এবং
+                সহশিক্ষামূলক কার্যক্রমে অংশগ্রহণের
+                সুযোগ তৈরি করা আমাদের অন্যতম লক্ষ্য।
             </p>
 
         </div>
@@ -418,7 +514,8 @@
 </section>
 
 
-<!-- Notice -->
+<!-- NOTICE -->
+
 <section class="notice-area" id="notice">
 
     <div class="container">
@@ -427,19 +524,17 @@
             📢 নোটিশ বোর্ড
         </h2>
 
-        <div class="notice">
-            <strong>নোটিশ:</strong>
-            বিদ্যালয়ের গুরুত্বপূর্ণ নোটিশ এখানে প্রকাশ করা হবে।
-        </div>
 
-        <div class="notice">
-            <strong>ভর্তি বিজ্ঞপ্তি:</strong>
-            নতুন শিক্ষাবর্ষের ভর্তি সংক্রান্ত তথ্য এখানে পাওয়া যাবে।
-        </div>
+        <div id="publicNoticeList">
 
-        <div class="notice">
-            <strong>পরীক্ষার নোটিশ:</strong>
-            পরীক্ষা ও ফলাফল সংক্রান্ত তথ্য এখানে প্রকাশ করা হবে।
+            <div class="notice">
+
+                <p>
+                    নোটিশ লোড হচ্ছে...
+                </p>
+
+            </div>
+
         </div>
 
     </div>
@@ -448,6 +543,7 @@
 
 
 <!-- Principal -->
+
 <section id="principal">
 
     <div class="container">
@@ -456,11 +552,13 @@
             প্রধান শিক্ষক
         </h2>
 
+
         <div class="principal-box">
 
             <div class="principal-photo">
                 👨‍🏫
             </div>
+
 
             <div class="principal-text">
 
@@ -469,16 +567,17 @@
                 </h3>
 
                 <p>
-                    প্রিয় শিক্ষার্থীরা, শিক্ষা মানুষের জীবনকে আলোকিত করে।
-                    তোমাদের জ্ঞান, দক্ষতা ও নৈতিক মূল্যবোধে সমৃদ্ধ হয়ে
-                    দেশ ও সমাজের কল্যাণে কাজ করতে হবে।
+                    প্রিয় শিক্ষার্থীরা, শিক্ষা মানুষের জীবনকে
+                    আলোকিত করে। তোমাদের জ্ঞান, দক্ষতা ও
+                    নৈতিক মূল্যবোধে সমৃদ্ধ হয়ে দেশ ও সমাজের
+                    কল্যাণে কাজ করতে হবে।
                 </p>
 
                 <br>
 
                 <p>
-                    ইসলামপুর উচ্চ বিদ্যালয় তোমাদের সুন্দর ভবিষ্যৎ
-                    গঠনের জন্য সর্বদা কাজ করে যাচ্ছে।
+                    ইসলামপুর উচ্চ বিদ্যালয় তোমাদের সুন্দর
+                    ভবিষ্যৎ গঠনের জন্য সর্বদা কাজ করে যাচ্ছে।
                 </p>
 
             </div>
@@ -491,6 +590,7 @@
 
 
 <!-- Facilities -->
+
 <section id="facilities" class="about">
 
     <div class="container">
@@ -499,16 +599,23 @@
             আমাদের সুবিধাসমূহ
         </h2>
 
+
         <div class="cards">
 
+
             <div class="card">
 
-                <div class="icon">📚</div>
+                <div class="icon">
+                    📚
+                </div>
 
-                <h3>মানসম্মত শিক্ষা</h3>
+                <h3>
+                    মানসম্মত শিক্ষা
+                </h3>
 
                 <p>
-                    শিক্ষার্থীদের জন্য মানসম্মত ও আধুনিক শিক্ষা।
+                    শিক্ষার্থীদের জন্য মানসম্মত ও
+                    আধুনিক শিক্ষা।
                 </p>
 
             </div>
@@ -516,12 +623,17 @@
 
             <div class="card">
 
-                <div class="icon">🔬</div>
+                <div class="icon">
+                    🔬
+                </div>
 
-                <h3>বিজ্ঞান শিক্ষা</h3>
+                <h3>
+                    বিজ্ঞান শিক্ষা
+                </h3>
 
                 <p>
-                    বিজ্ঞানভিত্তিক শিক্ষা ও ব্যবহারিক জ্ঞান অর্জনের সুযোগ।
+                    বিজ্ঞানভিত্তিক শিক্ষা ও ব্যবহারিক
+                    জ্ঞান অর্জনের সুযোগ।
                 </p>
 
             </div>
@@ -529,12 +641,17 @@
 
             <div class="card">
 
-                <div class="icon">⚽</div>
+                <div class="icon">
+                    ⚽
+                </div>
 
-                <h3>খেলাধুলা</h3>
+                <h3>
+                    খেলাধুলা
+                </h3>
 
                 <p>
-                    শিক্ষার্থীদের শারীরিক ও মানসিক বিকাশে খেলাধুলা।
+                    শিক্ষার্থীদের শারীরিক ও মানসিক
+                    বিকাশে খেলাধুলা।
                 </p>
 
             </div>
@@ -542,15 +659,21 @@
 
             <div class="card">
 
-                <div class="icon">💻</div>
+                <div class="icon">
+                    💻
+                </div>
 
-                <h3>ডিজিটাল শিক্ষা</h3>
+                <h3>
+                    ডিজিটাল শিক্ষা
+                </h3>
 
                 <p>
-                    প্রযুক্তি ব্যবহার করে আধুনিক শিক্ষার ব্যবস্থা।
+                    প্রযুক্তি ব্যবহার করে আধুনিক
+                    শিক্ষার ব্যবস্থা।
                 </p>
 
             </div>
+
 
         </div>
 
@@ -559,7 +682,8 @@
 </section>
 
 
-<!-- Why Us -->
+<!-- Goal -->
+
 <section>
 
     <div class="container">
@@ -568,16 +692,23 @@
             আমাদের লক্ষ্য
         </h2>
 
+
         <div class="cards">
 
+
             <div class="card">
 
-                <div class="icon">🎓</div>
+                <div class="icon">
+                    🎓
+                </div>
 
-                <h3>সুশিক্ষা</h3>
+                <h3>
+                    সুশিক্ষা
+                </h3>
 
                 <p>
-                    জ্ঞান ও নৈতিকতার সমন্বয়ে শিক্ষার্থী তৈরি করা।
+                    জ্ঞান ও নৈতিকতার সমন্বয়ে
+                    শিক্ষার্থী তৈরি করা।
                 </p>
 
             </div>
@@ -585,12 +716,17 @@
 
             <div class="card">
 
-                <div class="icon">🌱</div>
+                <div class="icon">
+                    🌱
+                </div>
 
-                <h3>সৃজনশীলতা</h3>
+                <h3>
+                    সৃজনশীলতা
+                </h3>
 
                 <p>
-                    শিক্ষার্থীদের প্রতিভা ও সৃজনশীলতা বিকাশ করা।
+                    শিক্ষার্থীদের প্রতিভা ও
+                    সৃজনশীলতা বিকাশ করা।
                 </p>
 
             </div>
@@ -598,15 +734,21 @@
 
             <div class="card">
 
-                <div class="icon">🇧🇩</div>
+                <div class="icon">
+                    🇧🇩
+                </div>
 
-                <h3>দেশপ্রেম</h3>
+                <h3>
+                    দেশপ্রেম
+                </h3>
 
                 <p>
-                    দেশ ও মানুষের প্রতি দায়িত্বশীল নাগরিক তৈরি করা।
+                    দেশ ও মানুষের প্রতি দায়িত্বশীল
+                    নাগরিক তৈরি করা।
                 </p>
 
             </div>
+
 
         </div>
 
@@ -616,6 +758,7 @@
 
 
 <!-- Contact -->
+
 <section class="contact" id="contact">
 
     <div class="container">
@@ -624,11 +767,15 @@
             যোগাযোগ
         </h2>
 
+
         <div class="contact-grid">
+
 
             <div class="contact-card">
 
-                <h3>📍 ঠিকানা</h3>
+                <h3>
+                    📍 ঠিকানা
+                </h3>
 
                 <p>
                     ইসলামপুর উচ্চ বিদ্যালয়<br>
@@ -641,7 +788,9 @@
 
             <div class="contact-card">
 
-                <h3>📞 ফোন</h3>
+                <h3>
+                    📞 ফোন
+                </h3>
 
                 <p>
                     বিদ্যালয়ের ফোন নম্বর<br>
@@ -653,7 +802,9 @@
 
             <div class="contact-card">
 
-                <h3>✉️ ই-মেইল</h3>
+                <h3>
+                    ✉️ ই-মেইল
+                </h3>
 
                 <p>
                     বিদ্যালয়ের ই-মেইল<br>
@@ -661,6 +812,7 @@
                 </p>
 
             </div>
+
 
         </div>
 
@@ -670,6 +822,7 @@
 
 
 <!-- Footer -->
+
 <footer>
 
     <p>
@@ -687,5 +840,238 @@
 </footer>
 
 
+
+<!-- ============================== -->
+<!-- FIREBASE PUBLIC NOTICE SYSTEM -->
+<!-- ============================== -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// Firebase Configuration
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyA2wlnF8xt0mg9xu0-5-MK3tFWNrnSnZ6s",
+
+    authDomain:
+        "islampur-high-school.firebaseapp.com",
+
+    projectId:
+        "islampur-high-school",
+
+    storageBucket:
+        "islampur-high-school.firebasestorage.app",
+
+    messagingSenderId:
+        "297154458391",
+
+    appId:
+        "1:297154458391:web:e61260601c332647f3bd52",
+
+    measurementId:
+        "G-0JN0NZ0LEG"
+
+};
+
+
+// Firebase চালু
+
+const app =
+    initializeApp(firebaseConfig);
+
+
+// Firestore
+
+const db =
+    getFirestore(app);
+
+
+// notices collection
+
+const noticesRef =
+    collection(db, "notices");
+
+
+// Notice area
+
+const publicNoticeList =
+    document.getElementById(
+        "publicNoticeList"
+    );
+
+
+// নিরাপদ HTML
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+}
+
+
+// Firebase থেকে নোটিশ পড়া
+
+onSnapshot(
+
+    noticesRef,
+
+    function(snapshot) {
+
+        if (!publicNoticeList) {
+            return;
+        }
+
+
+        publicNoticeList.innerHTML = "";
+
+
+        if (snapshot.empty) {
+
+            publicNoticeList.innerHTML = `
+                <div class="notice">
+                    <p>
+                        এখনো কোনো নোটিশ প্রকাশ করা হয়নি।
+                    </p>
+                </div>
+            `;
+
+            return;
+        }
+
+
+        const notices = [];
+
+
+        snapshot.forEach(function(item) {
+
+            const data =
+                item.data();
+
+
+            notices.push({
+
+                title:
+                    data.title || "",
+
+                description:
+                    data.description || "",
+
+                date:
+                    data.date || "",
+
+                createdAt:
+                    data.createdAt || null
+
+            });
+
+        });
+
+
+        // নতুন নোটিশ আগে
+
+        notices.sort(function(a, b) {
+
+            const timeA =
+                a.createdAt
+                    ? a.createdAt.toMillis()
+                    : 0;
+
+            const timeB =
+                b.createdAt
+                    ? b.createdAt.toMillis()
+                    : 0;
+
+            return timeB - timeA;
+
+        });
+
+
+        // নোটিশ দেখানো
+
+        notices.forEach(function(notice) {
+
+            const noticeBox =
+                document.createElement("div");
+
+
+            noticeBox.className =
+                "notice";
+
+
+            noticeBox.innerHTML = `
+
+                <strong>
+                    📢 ${escapeHTML(notice.title)}
+                </strong>
+
+                <p>
+                    ${escapeHTML(notice.description)}
+                </p>
+
+                <small>
+                    প্রকাশের তারিখ:
+                    ${escapeHTML(notice.date)}
+                </small>
+
+            `;
+
+
+            publicNoticeList.appendChild(
+                noticeBox
+            );
+
+        });
+
+    },
+
+
+    function(error) {
+
+        console.error(
+            "Firestore Error:",
+            error
+        );
+
+
+        if (publicNoticeList) {
+
+            publicNoticeList.innerHTML = `
+
+                <div class="notice">
+
+                    <p>
+                        ❌ নোটিশ লোড করা যাচ্ছে না।
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+);
+
+</script>
+
+
 </body>
+
 </html>
