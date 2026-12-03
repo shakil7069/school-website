@@ -18,7 +18,7 @@ body{
 
 header{
   background:#176b45;
-  color:white;
+  color:#fff;
   text-align:center;
   padding:20px;
 }
@@ -39,7 +39,7 @@ header p{
 }
 
 .card{
-  background:white;
+  background:#fff;
   padding:22px;
   margin-bottom:20px;
   border-radius:12px;
@@ -53,7 +53,7 @@ h2{
 
 label{
   display:block;
-  margin-bottom:5px;
+  margin-bottom:6px;
   font-weight:bold;
 }
 
@@ -68,7 +68,6 @@ input,textarea{
 
 textarea{
   min-height:140px;
-  resize:vertical;
 }
 
 button{
@@ -82,18 +81,12 @@ button{
 
 button:disabled{
   opacity:.6;
-  cursor:not-allowed;
 }
 
 .login-btn,
 .publish-btn{
   background:#176b45;
   color:white;
-}
-
-.login-btn:hover,
-.publish-btn:hover{
-  background:#104d33;
 }
 
 .logout-btn{
@@ -111,9 +104,13 @@ button:disabled{
   border-radius:7px;
 }
 
+.topbar{
+  overflow:hidden;
+}
+
 .message{
-  padding:10px;
-  border-radius:6px;
+  padding:11px;
+  border-radius:7px;
   margin-bottom:15px;
   display:none;
 }
@@ -132,24 +129,44 @@ button:disabled{
   display:none;
 }
 
-.topbar{
-  overflow:hidden;
-}
-
 .preview{
   width:100%;
   max-width:350px;
   height:220px;
   object-fit:cover;
   border-radius:10px;
+  border:3px solid #176b45;
+  margin-bottom:15px;
+  display:none;
+}
+
+.principal-preview{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.progress{
+  width:100%;
+  height:8px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
   display:none;
   margin-bottom:15px;
-  border:3px solid #176b45;
+}
+
+.progress-bar{
+  width:0%;
+  height:100%;
+  background:#176b45;
 }
 
 .gallery{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  grid-template-columns:
+  repeat(auto-fit,minmax(180px,1fr));
   gap:15px;
   margin-top:20px;
 }
@@ -172,9 +189,9 @@ button:disabled{
 }
 
 .delete-btn{
-  width:100%;
   background:#d32f2f;
   color:white;
+  width:100%;
 }
 
 .notice{
@@ -190,31 +207,24 @@ button:disabled{
   color:#176b45;
 }
 
-.progress{
-  width:100%;
-  height:8px;
-  background:#ddd;
-  border-radius:10px;
-  overflow:hidden;
-  display:none;
+.info{
+  background:#eef8f3;
+  padding:12px;
+  border-radius:8px;
   margin-bottom:15px;
 }
 
-.progress-bar{
-  height:100%;
-  width:0%;
-  background:#176b45;
+@media(max-width:600px){
+
+header h1{
+  font-size:20px;
 }
 
-@media(max-width:600px){
-  header h1{
-    font-size:20px;
-  }
+.logout-btn{
+  float:none;
+  margin-top:10px;
+}
 
-  .logout-btn{
-    float:none;
-    margin-top:10px;
-  }
 }
 </style>
 </head>
@@ -265,7 +275,9 @@ id="loginBtn">
 
 <div class="card topbar">
 
-<a href="index.html" class="website-btn">
+<a
+href="index.html"
+class="website-btn">
 🌐 ওয়েবসাইট
 </a>
 
@@ -278,40 +290,48 @@ Logout
 </div>
 
 
-<!-- ADMIN PHOTO -->
+<!-- PRINCIPAL PHOTO -->
 
 <div class="card">
 
 <h2>👨‍💼 প্রধান শিক্ষকের ছবি</h2>
 
-<div id="adminMessage" class="message"></div>
+<div class="info">
+এখানে ছবি Publish করলে পাবলিক ওয়েবসাইটের
+প্রধান শিক্ষক অংশে ছবি দেখা যাবে।
+</div>
+
+<div
+id="principalMessage"
+class="message">
+</div>
 
 <img
-id="adminPreview"
-class="preview"
+id="principalPreview"
+class="preview principal-preview"
 alt="প্রধান শিক্ষকের ছবি">
 
 <label>ছবি নির্বাচন করুন</label>
 
 <input
 type="file"
-id="adminFile"
+id="principalFile"
 accept="image/*">
 
 <div
 class="progress"
-id="adminProgress">
+id="principalProgress">
 
 <div
 class="progress-bar"
-id="adminProgressBar">
+id="principalProgressBar">
 </div>
 
 </div>
 
 <button
 class="publish-btn"
-id="adminUploadBtn">
+id="principalUploadBtn">
 👨‍💼 ছবি Publish করুন
 </button>
 
@@ -324,7 +344,15 @@ id="adminUploadBtn">
 
 <h2>🏫 স্কুলের প্রধান ছবি</h2>
 
-<div id="schoolMessage" class="message"></div>
+<div class="info">
+এই ছবি পাবলিক ওয়েবসাইটে স্কুলের ছবি হিসেবে
+দেখানো হবে।
+</div>
+
+<div
+id="schoolMessage"
+class="message">
+</div>
 
 <img
 id="schoolPreview"
@@ -364,7 +392,15 @@ id="schoolUploadBtn">
 
 <h2>📸 স্কুলের ছবি গ্যালারি</h2>
 
-<div id="galleryMessage" class="message"></div>
+<div class="info">
+একটি একটি করে ছবি নির্বাচন করে গ্যালারিতে
+Publish করতে পারবেন।
+</div>
+
+<div
+id="galleryMessage"
+class="message">
+</div>
 
 <label>ছবি নির্বাচন করুন</label>
 
@@ -397,6 +433,10 @@ id="galleryUploadBtn">
 📸 গ্যালারিতে Publish করুন
 </button>
 
+<h3 style="color:#176b45;margin-top:25px;">
+প্রকাশিত ছবি
+</h3>
+
 <div
 id="galleryList"
 class="gallery">
@@ -412,7 +452,10 @@ class="gallery">
 
 <h2>📢 নতুন নোটিশ প্রকাশ</h2>
 
-<div id="noticeMessage" class="message"></div>
+<div
+id="noticeMessage"
+class="message">
+</div>
 
 <label>নোটিশের শিরোনাম</label>
 
@@ -437,11 +480,11 @@ id="noticeBtn">
 </div>
 
 
-<!-- NOTICE LIST -->
+<!-- NOTICES -->
 
 <div class="card">
 
-<h2>📋 প্রকাশিত নোটিশ</h2>
+<h2>📋 প্রকাশিত সকল নোটিশ</h2>
 
 <div id="noticeList">
 লোড হচ্ছে...
@@ -456,14 +499,11 @@ id="noticeBtn">
 
 <script type="module">
 
-/* ================================
-   FIREBASE
-================================ */
-
 import {
 initializeApp
 }
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
 getAuth,
@@ -471,7 +511,8 @@ signInWithEmailAndPassword,
 onAuthStateChanged,
 signOut
 }
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
 getFirestore,
@@ -486,12 +527,23 @@ serverTimestamp,
 setDoc,
 getDoc
 }
-from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {
+getStorage,
+ref,
+uploadBytesResumable,
+getDownloadURL,
+deleteObject
+}
+from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 
 
-/* ================================
+/* =========================
    FIREBASE CONFIG
-================================ */
+========================= */
 
 const firebaseConfig = {
 
@@ -519,9 +571,9 @@ measurementId:
 };
 
 
-/* ================================
-   FIREBASE START
-================================ */
+/* =========================
+   START FIREBASE
+========================= */
 
 const app =
 initializeApp(firebaseConfig);
@@ -532,46 +584,20 @@ getAuth(app);
 const db =
 getFirestore(app);
 
-
-/* ================================
-   CLOUDINARY
-================================ */
-
-/*
-   ⚠️ এখানে আপনার Cloudinary তথ্য বসাবেন।
-
-   CLOUD_NAME:
-   আপনার Cloudinary Cloud Name
-
-   UPLOAD_PRESET:
-   আপনার Unsigned Upload Preset
-*/
-
-const CLOUD_NAME =
-"YOUR_CLOUD_NAME";
-
-const UPLOAD_PRESET =
-"YOUR_UPLOAD_PRESET";
+const storage =
+getStorage(app);
 
 
-/* ================================
-   ELEMENTS
-================================ */
-
-const loginPanel =
-document.getElementById("loginPanel");
-
-const adminPanel =
-document.getElementById("adminPanel");
-
-
-/* ================================
+/* =========================
    LOGIN
-================================ */
+========================= */
 
-document
-.getElementById("loginBtn")
-.addEventListener("click",async()=>{
+const loginBtn =
+document.getElementById("loginBtn");
+
+loginBtn.addEventListener(
+"click",
+async()=>{
 
 const email =
 document.getElementById("email")
@@ -585,12 +611,17 @@ if(!email || !password){
 
 showMessage(
 "loginMessage",
-"ই-মেইল এবং পাসওয়ার্ড দিন।",
+"ই-মেইল ও পাসওয়ার্ড দিন।",
 "error"
 );
 
 return;
 }
+
+loginBtn.disabled=true;
+
+loginBtn.innerText=
+"লগইন হচ্ছে...";
 
 try{
 
@@ -613,12 +644,16 @@ showMessage(
 
 }
 
+loginBtn.disabled=false;
+
+loginBtn.innerText="লগইন";
+
 });
 
 
-/* ================================
-   AUTH CHECK
-================================ */
+/* =========================
+   AUTH
+========================= */
 
 onAuthStateChanged(
 auth,
@@ -626,11 +661,15 @@ user=>{
 
 if(user){
 
-loginPanel.style.display="none";
+document
+.getElementById("loginPanel")
+.style.display="none";
 
-adminPanel.style.display="block";
+document
+.getElementById("adminPanel")
+.style.display="block";
 
-loadAdminPhoto();
+loadPrincipalPhoto();
 
 loadSchoolPhoto();
 
@@ -641,133 +680,146 @@ loadNotices();
 }
 else{
 
-loginPanel.style.display="block";
+document
+.getElementById("loginPanel")
+.style.display="block";
 
-adminPanel.style.display="none";
+document
+.getElementById("adminPanel")
+.style.display="none";
 
 }
 
 });
 
 
-/* ================================
+/* =========================
    LOGOUT
-================================ */
+========================= */
 
 document
 .getElementById("logoutBtn")
-.addEventListener("click",async()=>{
+.addEventListener(
+"click",
+async()=>{
 
 await signOut(auth);
 
 });
 
 
-/* ================================
-   CLOUDINARY UPLOAD
-================================ */
+/* =========================
+   UPLOAD FUNCTION
+========================= */
 
-async function uploadToCloudinary(
+function uploadImage(
 file,
+path,
 progressId,
 barId
 ){
 
-if(
-CLOUD_NAME === "YOUR_CLOUD_NAME" ||
-UPLOAD_PRESET === "YOUR_UPLOAD_PRESET"
-){
+return new Promise(
+(resolve,reject)=>{
 
-throw new Error(
-"Cloudinary configuration missing"
+const storageRef =
+ref(
+storage,
+path
 );
 
-}
-
-const url =
-`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
-
-const formData =
-new FormData();
-
-formData.append(
-"file",
+const task =
+uploadBytesResumable(
+storageRef,
 file
 );
 
-formData.append(
-"upload_preset",
-UPLOAD_PRESET
-);
+document
+.getElementById(progressId)
+.style.display="block";
 
-const progress =
-document.getElementById(
-progressId
-);
+task.on(
 
-const bar =
-document.getElementById(
-barId
-);
+"state_changed",
 
-progress.style.display="block";
+snapshot=>{
 
-bar.style.width="20%";
-
-const response =
-await fetch(
-url,
-{
-method:"POST",
-body:formData
-}
-);
-
-bar.style.width="90%";
-
-if(!response.ok){
-
-throw new Error(
-"Cloudinary upload failed"
-);
-
-}
-
-const data =
-await response.json();
-
-bar.style.width="100%";
-
-setTimeout(
-()=>{
-progress.style.display="none";
-},
-500
-);
-
-return data.secure_url;
-
-}
-
-
-/* ================================
-   ADMIN PHOTO
-================================ */
+const percent =
+(
+snapshot.bytesTransferred /
+snapshot.totalBytes
+)*100;
 
 document
-.getElementById("adminUploadBtn")
-.addEventListener("click",async()=>{
+.getElementById(barId)
+.style.width =
+percent+"%";
+
+},
+
+error=>{
+
+console.error(error);
+
+document
+.getElementById(progressId)
+.style.display="none";
+
+reject(error);
+
+},
+
+async()=>{
+
+try{
+
+const url =
+await getDownloadURL(
+task.snapshot.ref
+);
+
+document
+.getElementById(progressId)
+.style.display="none";
+
+resolve(url);
+
+}
+catch(error){
+
+reject(error);
+
+}
+
+}
+
+);
+
+});
+
+}
+
+
+/* =========================
+   PRINCIPAL PHOTO
+========================= */
+
+document
+.getElementById("principalUploadBtn")
+.addEventListener(
+"click",
+async()=>{
 
 const file =
-document.getElementById(
-"adminFile"
-).files[0];
+document
+.getElementById("principalFile")
+.files[0];
 
 if(!file){
 
 showMessage(
-"adminMessage",
-"প্রথমে একটি ছবি নির্বাচন করুন।",
+"principalMessage",
+"প্রথমে ছবি নির্বাচন করুন।",
 "error"
 );
 
@@ -776,11 +828,18 @@ return;
 
 try{
 
-const imageUrl =
-await uploadToCloudinary(
+const path =
+"adminPhotos/" +
+Date.now() +
+"_" +
+file.name;
+
+const url =
+await uploadImage(
 file,
-"adminProgress",
-"adminProgressBar"
+path,
+"principalProgress",
+"principalProgressBar"
 );
 
 await setDoc(
@@ -790,22 +849,28 @@ db,
 "admin"
 ),
 {
-imageUrl:imageUrl,
-updatedAt:serverTimestamp()
+
+imageUrl:url,
+
+storagePath:path,
+
+updatedAt:
+serverTimestamp()
+
 }
 );
 
 showMessage(
-"adminMessage",
+"principalMessage",
 "✅ প্রধান শিক্ষকের ছবি Publish হয়েছে।",
 "success"
 );
 
-document.getElementById(
-"adminFile"
-).value="";
+document
+.getElementById("principalFile")
+.value="";
 
-loadAdminPhoto();
+loadPrincipalPhoto();
 
 }
 catch(error){
@@ -813,8 +878,8 @@ catch(error){
 console.error(error);
 
 showMessage(
-"adminMessage",
-"❌ ছবি আপলোড হয়নি। Cloudinary তথ্য পরীক্ষা করুন।",
+"principalMessage",
+"❌ ছবি আপলোড হয়নি। Firebase Storage পরীক্ষা করুন।",
 "error"
 );
 
@@ -823,15 +888,15 @@ showMessage(
 });
 
 
-/* ================================
-   LOAD ADMIN PHOTO
-================================ */
+/* =========================
+   LOAD PRINCIPAL
+========================= */
 
-async function loadAdminPhoto(){
+async function loadPrincipalPhoto(){
 
 try{
 
-const snapshot =
+const snap =
 await getDoc(
 doc(
 db,
@@ -840,19 +905,16 @@ db,
 )
 );
 
-if(
-snapshot.exists()
-){
+if(snap.exists()){
 
 const data =
-snapshot.data();
+snap.data();
 
 if(data.imageUrl){
 
 const img =
-document.getElementById(
-"adminPreview"
-);
+document
+.getElementById("principalPreview");
 
 img.src =
 data.imageUrl;
@@ -873,24 +935,26 @@ console.error(error);
 }
 
 
-/* ================================
+/* =========================
    SCHOOL PHOTO
-================================ */
+========================= */
 
 document
 .getElementById("schoolUploadBtn")
-.addEventListener("click",async()=>{
+.addEventListener(
+"click",
+async()=>{
 
 const file =
-document.getElementById(
-"schoolFile"
-).files[0];
+document
+.getElementById("schoolFile")
+.files[0];
 
 if(!file){
 
 showMessage(
 "schoolMessage",
-"প্রথমে একটি ছবি নির্বাচন করুন।",
+"প্রথমে ছবি নির্বাচন করুন।",
 "error"
 );
 
@@ -899,9 +963,16 @@ return;
 
 try{
 
-const imageUrl =
-await uploadToCloudinary(
+const path =
+"schoolPhotos/" +
+Date.now() +
+"_" +
+file.name;
+
+const url =
+await uploadImage(
 file,
+path,
 "schoolProgress",
 "schoolProgressBar"
 );
@@ -913,8 +984,14 @@ db,
 "school"
 ),
 {
-imageUrl:imageUrl,
-updatedAt:serverTimestamp()
+
+imageUrl:url,
+
+storagePath:path,
+
+updatedAt:
+serverTimestamp()
+
 }
 );
 
@@ -924,9 +1001,9 @@ showMessage(
 "success"
 );
 
-document.getElementById(
-"schoolFile"
-).value="";
+document
+.getElementById("schoolFile")
+.value="";
 
 loadSchoolPhoto();
 
@@ -946,15 +1023,15 @@ showMessage(
 });
 
 
-/* ================================
-   LOAD SCHOOL PHOTO
-================================ */
+/* =========================
+   LOAD SCHOOL
+========================= */
 
 async function loadSchoolPhoto(){
 
 try{
 
-const snapshot =
+const snap =
 await getDoc(
 doc(
 db,
@@ -963,19 +1040,16 @@ db,
 )
 );
 
-if(
-snapshot.exists()
-){
+if(snap.exists()){
 
 const data =
-snapshot.data();
+snap.data();
 
 if(data.imageUrl){
 
 const img =
-document.getElementById(
-"schoolPreview"
-);
+document
+.getElementById("schoolPreview");
 
 img.src =
 data.imageUrl;
@@ -996,29 +1070,31 @@ console.error(error);
 }
 
 
-/* ================================
-   GALLERY
-================================ */
+/* =========================
+   GALLERY UPLOAD
+========================= */
 
 document
 .getElementById("galleryUploadBtn")
-.addEventListener("click",async()=>{
+.addEventListener(
+"click",
+async()=>{
 
 const file =
-document.getElementById(
-"galleryFile"
-).files[0];
+document
+.getElementById("galleryFile")
+.files[0];
 
 const caption =
-document.getElementById(
-"galleryCaption"
-).value.trim();
+document
+.getElementById("galleryCaption")
+.value.trim();
 
 if(!file){
 
 showMessage(
 "galleryMessage",
-"প্রথমে একটি ছবি নির্বাচন করুন।",
+"প্রথমে ছবি নির্বাচন করুন।",
 "error"
 );
 
@@ -1027,21 +1103,27 @@ return;
 
 try{
 
-const imageUrl =
-await uploadToCloudinary(
+const path =
+"gallery/" +
+Date.now() +
+"_" +
+file.name;
+
+const url =
+await uploadImage(
 file,
+path,
 "galleryProgress",
 "galleryProgressBar"
 );
 
 await addDoc(
-collection(
-db,
-"gallery"
-),
+collection(db,"gallery"),
 {
 
-imageUrl:imageUrl,
+imageUrl:url,
+
+storagePath:path,
 
 caption:
 caption || "স্কুলের ছবি",
@@ -1061,13 +1143,13 @@ showMessage(
 "success"
 );
 
-document.getElementById(
-"galleryFile"
-).value="";
+document
+.getElementById("galleryFile")
+.value="";
 
-document.getElementById(
-"galleryCaption"
-).value="";
+document
+.getElementById("galleryCaption")
+.value="";
 
 loadGallery();
 
@@ -1087,18 +1169,16 @@ showMessage(
 });
 
 
-/* ================================
+/* =========================
    LOAD GALLERY
-================================ */
+========================= */
 
 async function loadGallery(){
 
-const container =
-document.getElementById(
-"galleryList"
-);
+const list =
+document.getElementById("galleryList");
 
-container.innerHTML =
+list.innerHTML=
 "গ্যালারি লোড হচ্ছে...";
 
 try{
@@ -1112,21 +1192,21 @@ orderBy(
 )
 );
 
-const snapshot =
+const snap =
 await getDocs(q);
 
-if(snapshot.empty){
+if(snap.empty){
 
-container.innerHTML =
-"<p>এখনও কোনো ছবি নেই।</p>";
+list.innerHTML=
+"<p>এখনও কোনো ছবি Publish হয়নি।</p>";
 
 return;
 
 }
 
-container.innerHTML="";
+list.innerHTML="";
 
-snapshot.forEach(item=>{
+snap.forEach(item=>{
 
 const data =
 item.data();
@@ -1134,7 +1214,7 @@ item.data();
 const div =
 document.createElement("div");
 
-div.className =
+div.className=
 "gallery-item";
 
 div.innerHTML=`
@@ -1142,7 +1222,8 @@ div.innerHTML=`
 <img
 src="${escapeHTML(
 data.imageUrl || ""
-)}">
+)}"
+alt="School Photo">
 
 <p>
 ${escapeHTML(
@@ -1152,7 +1233,7 @@ data.caption || "স্কুলের ছবি"
 
 <button
 class="delete-btn">
-🗑️ মুছুন
+🗑️ ছবি মুছুন
 </button>
 
 `;
@@ -1161,13 +1242,41 @@ div
 .querySelector(".delete-btn")
 .addEventListener(
 "click",
-async()=>{
-
-if(
-!confirm(
-"ছবিটি মুছে ফেলবেন?"
+()=>deleteGallery(
+item.id,
+data.storagePath
 )
+);
+
+list.appendChild(div);
+
+});
+
+}
+catch(error){
+
+console.error(error);
+
+list.innerHTML=
+"<p style='color:red'>গ্যালারি লোড হচ্ছে না।</p>";
+
+}
+
+}
+
+
+/* =========================
+   DELETE GALLERY
+========================= */
+
+async function deleteGallery(
+id,
+storagePath
 ){
+
+if(!confirm(
+"আপনি কি এই ছবিটি মুছে ফেলতে চান?"
+)){
 
 return;
 
@@ -1179,9 +1288,26 @@ await deleteDoc(
 doc(
 db,
 "gallery",
-item.id
+id
 )
 );
+
+if(storagePath){
+
+try{
+
+await deleteObject(
+ref(storage,storagePath)
+);
+
+}
+catch(error){
+
+console.warn(error);
+
+}
+
+}
 
 showMessage(
 "galleryMessage",
@@ -1204,48 +1330,34 @@ showMessage(
 
 }
 
-});
-
-container.appendChild(div);
-
-});
-
-}
-catch(error){
-
-console.error(error);
-
-container.innerHTML =
-"<p style='color:red'>গ্যালারি লোড হচ্ছে না।</p>";
-
-}
-
 }
 
 
-/* ================================
-   NOTICE
-================================ */
+/* =========================
+   NOTICE ADD
+========================= */
 
 document
 .getElementById("noticeBtn")
-.addEventListener("click",async()=>{
+.addEventListener(
+"click",
+async()=>{
 
 const title =
-document.getElementById(
-"noticeTitle"
-).value.trim();
+document
+.getElementById("noticeTitle")
+.value.trim();
 
 const text =
-document.getElementById(
-"noticeText"
-).value.trim();
+document
+.getElementById("noticeText")
+.value.trim();
 
 if(!title || !text){
 
 showMessage(
 "noticeMessage",
-"নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
+"নোটিশের শিরোনাম ও বিস্তারিত দিন।",
 "error"
 );
 
@@ -1273,17 +1385,17 @@ serverTimestamp()
 
 showMessage(
 "noticeMessage",
-"✅ নোটিশ প্রকাশ হয়েছে।",
+"✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
 "success"
 );
 
-document.getElementById(
-"noticeTitle"
-).value="";
+document
+.getElementById("noticeTitle")
+.value="";
 
-document.getElementById(
-"noticeText"
-).value="";
+document
+.getElementById("noticeText")
+.value="";
 
 loadNotices();
 
@@ -1303,18 +1415,16 @@ showMessage(
 });
 
 
-/* ================================
+/* =========================
    LOAD NOTICES
-================================ */
+========================= */
 
 async function loadNotices(){
 
-const container =
-document.getElementById(
-"noticeList"
-);
+const list =
+document.getElementById("noticeList");
 
-container.innerHTML =
+list.innerHTML=
 "নোটিশ লোড হচ্ছে...";
 
 try{
@@ -1328,21 +1438,21 @@ orderBy(
 )
 );
 
-const snapshot =
+const snap =
 await getDocs(q);
 
-if(snapshot.empty){
+if(snap.empty){
 
-container.innerHTML =
+list.innerHTML=
 "<p>এখনও কোনো নোটিশ নেই।</p>";
 
 return;
 
 }
 
-container.innerHTML="";
+list.innerHTML="";
 
-snapshot.forEach(item=>{
+snap.forEach(item=>{
 
 const data =
 item.data();
@@ -1350,7 +1460,7 @@ item.data();
 const div =
 document.createElement("div");
 
-div.className =
+div.className=
 "notice";
 
 div.innerHTML=`
@@ -1381,13 +1491,35 @@ div
 .querySelector(".delete-btn")
 .addEventListener(
 "click",
-async()=>{
+()=>deleteNotice(item.id)
+);
 
-if(
-!confirm(
+list.appendChild(div);
+
+});
+
+}
+catch(error){
+
+console.error(error);
+
+list.innerHTML=
+"<p style='color:red'>নোটিশ লোড করা যাচ্ছে না।</p>";
+
+}
+
+}
+
+
+/* =========================
+   DELETE NOTICE
+========================= */
+
+async function deleteNotice(id){
+
+if(!confirm(
 "নোটিশটি মুছে ফেলবেন?"
-)
-){
+)){
 
 return;
 
@@ -1399,7 +1531,7 @@ await deleteDoc(
 doc(
 db,
 "notices",
-item.id
+id
 )
 );
 
@@ -1412,28 +1544,12 @@ console.error(error);
 
 }
 
-});
-
-container.appendChild(div);
-
-});
-
-}
-catch(error){
-
-console.error(error);
-
-container.innerHTML =
-"<p style='color:red'>নোটিশ লোড হচ্ছে না।</p>";
-
-}
-
 }
 
 
-/* ================================
+/* =========================
    MESSAGE
-================================ */
+========================= */
 
 function showMessage(
 id,
@@ -1444,14 +1560,12 @@ type
 const box =
 document.getElementById(id);
 
-box.innerText =
-text;
+box.innerText=text;
 
-box.className =
-"message " + type;
+box.className=
+"message "+type;
 
-box.style.display =
-"block";
+box.style.display="block";
 
 setTimeout(
 ()=>{
@@ -1463,38 +1577,23 @@ box.style.display="none";
 }
 
 
-/* ================================
-   SECURITY
-================================ */
+/* =========================
+   ESCAPE HTML
+========================= */
 
 function escapeHTML(value){
 
 return String(value)
 
-.replace(
-/&/g,
-"&amp;"
-)
+.replace(/&/g,"&amp;")
 
-.replace(
-/</g,
-"&lt;"
-)
+.replace(/</g,"&lt;")
 
-.replace(
-/>/g,
-"&gt;"
-)
+.replace(/>/g,"&gt;")
 
-.replace(
-/"/g,
-"&quot;"
-)
+.replace(/"/g,"&quot;")
 
-.replace(
-/'/g,
-"&#039;"
-);
+.replace(/'/g,"&#039;");
 
 }
 
