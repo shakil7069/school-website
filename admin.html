@@ -8,9 +8,7 @@
 <title>Admin Panel | ইসলামপুর উচ্চ বিদ্যালয়</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -60,7 +58,7 @@ label{
   font-weight:bold;
 }
 
-input,textarea{
+input,textarea,select{
   width:100%;
   padding:12px;
   border:1px solid #ccc;
@@ -81,6 +79,11 @@ button{
   cursor:pointer;
   font-size:15px;
   font-weight:bold;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
 }
 
 .login-btn,
@@ -159,6 +162,97 @@ button{
   overflow:hidden;
 }
 
+/* =========================
+   Image Upload
+========================= */
+
+.image-preview{
+  width:100%;
+  max-width:300px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  border:2px solid #ddd;
+  display:none;
+  margin:10px 0 15px;
+}
+
+.gallery-admin{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-top:15px;
+}
+
+.gallery-admin-item{
+  background:#f7f7f7;
+  padding:10px;
+  border-radius:10px;
+}
+
+.gallery-admin-item img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.gallery-admin-item p{
+  margin:8px 0;
+  font-weight:bold;
+}
+
+.gallery-delete{
+  background:#d32f2f;
+  color:white;
+  width:100%;
+}
+
+.current-image{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  display:none;
+  border:4px solid #176b45;
+  margin-bottom:15px;
+}
+
+.school-current-image{
+  width:100%;
+  max-width:350px;
+  height:220px;
+  object-fit:cover;
+  display:none;
+  border-radius:10px;
+  border:3px solid #176b45;
+  margin-bottom:15px;
+}
+
+.progress{
+  width:100%;
+  height:8px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  display:none;
+  margin-bottom:15px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#176b45;
+}
+
+.section-note{
+  background:#eef8f3;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:15px;
+}
+
 @media(max-width:600px){
 
   header h1{
@@ -183,164 +277,325 @@ button{
 
 <div class="container">
 
-  <!-- LOGIN -->
-  <div class="card" id="loginPanel">
+<!-- LOGIN -->
 
-    <h2>🔐 Admin Login</h2>
+<div class="card" id="loginPanel">
 
-    <div id="loginMessage" class="message"></div>
+<h2>🔐 Admin Login</h2>
 
-    <label>ই-মেইল</label>
+<div id="loginMessage" class="message"></div>
 
-    <input
-      type="email"
-      id="email"
-      placeholder="Admin Email"
-    >
+<label>ই-মেইল</label>
 
-    <label>পাসওয়ার্ড</label>
+<input
+type="email"
+id="email"
+placeholder="Admin Email">
 
-    <input
-      type="password"
-      id="password"
-      placeholder="Password"
-    >
+<label>পাসওয়ার্ড</label>
 
-    <button
-      class="login-btn"
-      id="loginBtn">
-      লগইন
-    </button>
+<input
+type="password"
+id="password"
+placeholder="Password">
 
-  </div>
+<button
+class="login-btn"
+id="loginBtn">
+লগইন
+</button>
 
-
-  <!-- ADMIN PANEL -->
-  <div id="adminPanel">
-
-    <div class="card topbar">
-
-      <a
-        href="index.html"
-        class="website-btn">
-        🌐 ওয়েবসাইট
-      </a>
-
-      <button
-        class="logout-btn"
-        id="logoutBtn">
-        Logout
-      </button>
-
-    </div>
+</div>
 
 
-    <!-- NEW NOTICE -->
-    <div class="card">
+<!-- ADMIN PANEL -->
 
-      <h2>📢 নতুন নোটিশ প্রকাশ</h2>
+<div id="adminPanel">
 
-      <div id="message" class="message"></div>
+<div class="card topbar">
 
-      <label>নোটিশের শিরোনাম</label>
+<a href="index.html" class="website-btn">
+🌐 ওয়েবসাইট
+</a>
 
-      <input
-        type="text"
-        id="noticeTitle"
-        placeholder="নোটিশের শিরোনাম লিখুন"
-      >
+<button
+class="logout-btn"
+id="logoutBtn">
+Logout
+</button>
 
-      <label>নোটিশের বিস্তারিত</label>
-
-      <textarea
-        id="noticeText"
-        placeholder="নোটিশের বিস্তারিত লিখুন..."
-      ></textarea>
-
-      <button
-        class="publish-btn"
-        id="addNoticeBtn">
-        📢 নোটিশ প্রকাশ করুন
-      </button>
-
-    </div>
+</div>
 
 
-    <!-- NOTICE LIST -->
-    <div class="card">
+<!-- =========================
+     ADMIN PHOTO
+========================= -->
 
-      <h2>📋 প্রকাশিত সকল নোটিশ</h2>
+<div class="card">
 
-      <div id="noticeList">
-        নোটিশ লোড হচ্ছে...
-      </div>
+<h2>👨‍💼 অ্যাডমিন / প্রধান শিক্ষকের ছবি</h2>
 
-    </div>
+<div class="section-note">
+এই ছবি পাবলিক ওয়েবসাইটের “প্রধান শিক্ষক” অংশে দেখা যাবে।
+</div>
 
-  </div>
+<div id="adminPhotoMessage" class="message"></div>
+
+<img
+id="currentAdminPhoto"
+class="current-image"
+alt="Admin Photo">
+
+<label>ছবি নির্বাচন করুন</label>
+
+<input
+type="file"
+id="adminPhotoInput"
+accept="image/*">
+
+<div class="progress" id="adminProgress">
+<div class="progress-bar" id="adminProgressBar"></div>
+</div>
+
+<button
+class="publish-btn"
+id="uploadAdminPhotoBtn">
+👨‍💼 অ্যাডমিনের ছবি Publish করুন
+</button>
+
+</div>
+
+
+<!-- =========================
+     SCHOOL PHOTO
+========================= -->
+
+<div class="card">
+
+<h2>🏫 স্কুলের প্রধান ছবি</h2>
+
+<div class="section-note">
+এই ছবি স্কুলের পাবলিক ওয়েবসাইটে “স্কুলের ছবি” হিসেবে দেখানো হবে।
+</div>
+
+<div id="schoolPhotoMessage" class="message"></div>
+
+<img
+id="currentSchoolPhoto"
+class="school-current-image"
+alt="School Photo">
+
+<label>স্কুলের ছবি নির্বাচন করুন</label>
+
+<input
+type="file"
+id="schoolPhotoInput"
+accept="image/*">
+
+<div class="progress" id="schoolProgress">
+<div class="progress-bar" id="schoolProgressBar"></div>
+</div>
+
+<button
+class="publish-btn"
+id="uploadSchoolPhotoBtn">
+🏫 স্কুলের ছবি Publish করুন
+</button>
+
+</div>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<div class="card">
+
+<h2>📸 স্কুলের ছবি গ্যালারি</h2>
+
+<div class="section-note">
+এখান থেকে একাধিক স্কুলের ছবি প্রকাশ করতে পারবেন।
+</div>
+
+<div id="galleryMessage" class="message"></div>
+
+<label>ছবি নির্বাচন করুন</label>
+
+<input
+type="file"
+id="galleryPhotoInput"
+accept="image/*">
+
+<label>ছবির ক্যাপশন</label>
+
+<input
+type="text"
+id="galleryCaption"
+placeholder="যেমন: বিদ্যালয়ের মাঠ">
+
+<div class="progress" id="galleryProgress">
+<div class="progress-bar" id="galleryProgressBar"></div>
+</div>
+
+<button
+class="publish-btn"
+id="uploadGalleryBtn">
+📸 গ্যালারিতে Publish করুন
+</button>
+
+<h3 style="margin-top:25px;color:#176b45;">
+প্রকাশিত গ্যালারি
+</h3>
+
+<div
+id="adminGalleryList"
+class="gallery-admin">
+লোড হচ্ছে...
+</div>
+
+</div>
+
+
+<!-- =========================
+     NOTICE
+========================= -->
+
+<div class="card">
+
+<h2>📢 নতুন নোটিশ প্রকাশ</h2>
+
+<div id="message" class="message"></div>
+
+<label>নোটিশের শিরোনাম</label>
+
+<input
+type="text"
+id="noticeTitle"
+placeholder="নোটিশের শিরোনাম লিখুন">
+
+<label>নোটিশের বিস্তারিত</label>
+
+<textarea
+id="noticeText"
+placeholder="নোটিশের বিস্তারিত লিখুন..."></textarea>
+
+<button
+class="publish-btn"
+id="addNoticeBtn">
+📢 নোটিশ প্রকাশ করুন
+</button>
+
+</div>
+
+
+<!-- NOTICE LIST -->
+
+<div class="card">
+
+<h2>📋 প্রকাশিত সকল নোটিশ</h2>
+
+<div id="noticeList">
+নোটিশ লোড হচ্ছে...
+</div>
+
+</div>
+
+</div>
 
 </div>
 
 
 <script type="module">
 
-import { initializeApp }
+import {
+initializeApp
+}
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
 }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  deleteDoc,
-  doc,
-  query,
-  orderBy,
-  serverTimestamp
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc,
+query,
+orderBy,
+serverTimestamp,
+setDoc,
+getDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+import {
+getStorage,
+ref,
+uploadBytesResumable,
+getDownloadURL,
+deleteObject
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
 
 // =================================================
-// 🔥 FIREBASE CONFIG
-// =================================================
-// Firebase Console থেকে আপনার আসল config এখানে বসাবেন
+// FIREBASE CONFIG
 // =================================================
 
 const firebaseConfig = {
 
-  apiKey: "আপনার_API_KEY",
+apiKey:
+"AIzaSyA2wlnF8xt0mg9xu0-5-MK3tFWNrnSnZ6s",
 
-  authDomain: "আপনার_PROJECT_ID.firebaseapp.com",
+authDomain:
+"islampur-high-school.firebaseapp.com",
 
-  projectId: "আপনার_PROJECT_ID",
+projectId:
+"islampur-high-school",
 
-  storageBucket: "আপনার_PROJECT_ID.firebasestorage.app",
+storageBucket:
+"islampur-high-school.firebasestorage.app",
 
-  messagingSenderId: "আপনার_MESSAGING_SENDER_ID",
+messagingSenderId:
+"297154458391",
 
-  appId: "আপনার_APP_ID"
+appId:
+"1:297154458391:web:e61260601c332647f3bd52",
+
+measurementId:
+"G-0JN0NZ0LEG"
 
 };
 
 
-// Firebase শুরু
-const app = initializeApp(firebaseConfig);
+// =================================================
+// FIREBASE START
+// =================================================
 
-const auth = getAuth(app);
+const app =
+initializeApp(firebaseConfig);
 
-const db = getFirestore(app);
+const auth =
+getAuth(app);
+
+const db =
+getFirestore(app);
+
+const storage =
+getStorage(app);
 
 
-// HTML elements
+// =================================================
+// ELEMENTS
+// =================================================
+
 const loginPanel =
 document.getElementById("loginPanel");
 
@@ -364,56 +619,56 @@ document.getElementById("noticeList");
 // LOGIN
 // =================================================
 
-loginBtn.addEventListener("click", async () => {
+loginBtn.addEventListener(
+"click",
+async()=>{
 
-  const email =
-  document.getElementById("email").value.trim();
+const email =
+document.getElementById("email")
+.value.trim();
 
-  const password =
-  document.getElementById("password").value;
+const password =
+document.getElementById("password")
+.value;
 
+if(!email || !password){
 
-  if(!email || !password){
+showLoginMessage(
+"ই-মেইল এবং পাসওয়ার্ড দিন।",
+"error"
+);
 
-    showLoginMessage(
-      "ই-মেইল এবং পাসওয়ার্ড দিন।",
-      "error"
-    );
+return;
+}
 
-    return;
-  }
+loginBtn.disabled=true;
 
+loginBtn.innerText=
+"লগইন হচ্ছে...";
 
-  loginBtn.disabled = true;
+try{
 
-  loginBtn.innerText = "লগইন হচ্ছে...";
+await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
 
+}
+catch(error){
 
-  try{
+console.error(error);
 
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+showLoginMessage(
+"User ID অথবা Password ভুল।",
+"error"
+);
 
-  }
+}
 
-  catch(error){
+loginBtn.disabled=false;
 
-    console.error(error);
-
-    showLoginMessage(
-      "User ID অথবা Password ভুল।",
-      "error"
-    );
-
-  }
-
-
-  loginBtn.disabled = false;
-
-  loginBtn.innerText = "লগইন";
+loginBtn.innerText="লগইন";
 
 });
 
@@ -422,25 +677,32 @@ loginBtn.addEventListener("click", async () => {
 // AUTH CHECK
 // =================================================
 
-onAuthStateChanged(auth,(user)=>{
+onAuthStateChanged(
+auth,
+(user)=>{
 
-  if(user){
+if(user){
 
-    loginPanel.style.display="none";
+loginPanel.style.display="none";
 
-    adminPanel.style.display="block";
+adminPanel.style.display="block";
 
-    loadNotices();
+loadNotices();
 
-  }
+loadAdminPhoto();
 
-  else{
+loadSchoolPhoto();
 
-    loginPanel.style.display="block";
+loadGallery();
 
-    adminPanel.style.display="none";
+}
+else{
 
-  }
+loginPanel.style.display="block";
+
+adminPanel.style.display="none";
+
+}
 
 });
 
@@ -449,200 +711,898 @@ onAuthStateChanged(auth,(user)=>{
 // LOGOUT
 // =================================================
 
-logoutBtn.addEventListener("click",async()=>{
+logoutBtn.addEventListener(
+"click",
+async()=>{
 
-  await signOut(auth);
-
-});
-
-
-// =================================================
-// ADD NOTICE
-// =================================================
-
-addNoticeBtn.addEventListener("click",async()=>{
-
-  const title =
-  document.getElementById("noticeTitle")
-  .value.trim();
-
-  const text =
-  document.getElementById("noticeText")
-  .value.trim();
-
-
-  if(!title || !text){
-
-    showMessage(
-      "নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
-      "error"
-    );
-
-    return;
-  }
-
-
-  addNoticeBtn.disabled=true;
-
-  addNoticeBtn.innerText=
-  "প্রকাশ হচ্ছে...";
-
-
-  try{
-
-    await addDoc(
-      collection(db,"notices"),
-      {
-
-        title:title,
-
-        text:text,
-
-        createdAt:Date.now(),
-
-        timestamp:serverTimestamp()
-
-      }
-    );
-
-
-    document.getElementById("noticeTitle")
-    .value="";
-
-    document.getElementById("noticeText")
-    .value="";
-
-
-    showMessage(
-      "✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
-      "success"
-    );
-
-
-    await loadNotices();
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    showMessage(
-      "❌ নোটিশ প্রকাশ করা যায়নি। Firebase Rules পরীক্ষা করুন।",
-      "error"
-    );
-
-  }
-
-
-  addNoticeBtn.disabled=false;
-
-  addNoticeBtn.innerText=
-  "📢 নোটিশ প্রকাশ করুন";
+await signOut(auth);
 
 });
 
 
 // =================================================
-// LOAD ALL NOTICES
+// ADMIN PHOTO UPLOAD
+// =================================================
+
+document
+.getElementById("uploadAdminPhotoBtn")
+.addEventListener(
+"click",
+async()=>{
+
+const file =
+document
+.getElementById("adminPhotoInput")
+.files[0];
+
+if(!file){
+
+showPhotoMessage(
+"adminPhotoMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
+
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+showPhotoMessage(
+"adminPhotoMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
+
+return;
+}
+
+try{
+
+const fileName =
+"adminPhotos/" +
+Date.now() +
+"_" +
+file.name;
+
+const storageRef =
+ref(storage,fileName);
+
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
+
+showProgress(
+"adminProgress",
+"adminProgressBar"
+);
+
+uploadTask.on(
+"state_changed",
+
+(snapshot)=>{
+
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
+
+document.getElementById(
+"adminProgressBar"
+).style.width =
+progress + "%";
+
+},
+
+(error)=>{
+
+console.error(error);
+
+showPhotoMessage(
+"adminPhotoMessage",
+"ছবি আপলোড করা যায়নি। Storage Rules পরীক্ষা করুন।",
+"error"
+);
+
+},
+
+async()=>{
+
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
+
+await setDoc(
+doc(db,"siteSettings","admin"),
+{
+
+imageUrl:url,
+
+storagePath:fileName,
+
+updatedAt:
+serverTimestamp()
+
+}
+);
+
+hideProgress(
+"adminProgress"
+);
+
+showPhotoMessage(
+"adminPhotoMessage",
+"✅ অ্যাডমিনের ছবি সফলভাবে Publish হয়েছে।",
+"success"
+);
+
+document.getElementById(
+"adminPhotoInput"
+).value="";
+
+loadAdminPhoto();
+
+}
+
+);
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"adminPhotoMessage",
+"❌ ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
+
+
+// =================================================
+// SCHOOL PHOTO UPLOAD
+// =================================================
+
+document
+.getElementById("uploadSchoolPhotoBtn")
+.addEventListener(
+"click",
+async()=>{
+
+const file =
+document
+.getElementById("schoolPhotoInput")
+.files[0];
+
+if(!file){
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
+
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
+
+return;
+}
+
+try{
+
+const fileName =
+"schoolPhotos/" +
+Date.now() +
+"_" +
+file.name;
+
+const storageRef =
+ref(storage,fileName);
+
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
+
+showProgress(
+"schoolProgress",
+"schoolProgressBar"
+);
+
+uploadTask.on(
+"state_changed",
+
+(snapshot)=>{
+
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
+
+document.getElementById(
+"schoolProgressBar"
+).style.width =
+progress + "%";
+
+},
+
+(error)=>{
+
+console.error(error);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"ছবি আপলোড করা যায়নি। Storage Rules পরীক্ষা করুন।",
+"error"
+);
+
+},
+
+async()=>{
+
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
+
+await setDoc(
+doc(db,"siteSettings","school"),
+{
+
+imageUrl:url,
+
+storagePath:fileName,
+
+updatedAt:
+serverTimestamp()
+
+}
+);
+
+hideProgress(
+"schoolProgress"
+);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"✅ স্কুলের ছবি সফলভাবে Publish হয়েছে।",
+"success"
+);
+
+document.getElementById(
+"schoolPhotoInput"
+).value="";
+
+loadSchoolPhoto();
+
+}
+
+);
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"❌ স্কুলের ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
+
+
+// =================================================
+// LOAD ADMIN PHOTO
+// =================================================
+
+async function loadAdminPhoto(){
+
+try{
+
+const snapshot =
+await getDoc(
+doc(db,"siteSettings","admin")
+);
+
+if(snapshot.exists()){
+
+const data =
+snapshot.data();
+
+if(data.imageUrl){
+
+const img =
+document.getElementById(
+"currentAdminPhoto"
+);
+
+img.src=data.imageUrl;
+
+img.style.display="block";
+
+}
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+// =================================================
+// LOAD SCHOOL PHOTO
+// =================================================
+
+async function loadSchoolPhoto(){
+
+try{
+
+const snapshot =
+await getDoc(
+doc(db,"siteSettings","school")
+);
+
+if(snapshot.exists()){
+
+const data =
+snapshot.data();
+
+if(data.imageUrl){
+
+const img =
+document.getElementById(
+"currentSchoolPhoto"
+);
+
+img.src=data.imageUrl;
+
+img.style.display="block";
+
+}
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+// =================================================
+// GALLERY UPLOAD
+// =================================================
+
+document
+.getElementById("uploadGalleryBtn")
+.addEventListener(
+"click",
+async()=>{
+
+const file =
+document
+.getElementById("galleryPhotoInput")
+.files[0];
+
+const caption =
+document
+.getElementById("galleryCaption")
+.value.trim();
+
+if(!file){
+
+showPhotoMessage(
+"galleryMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
+
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+showPhotoMessage(
+"galleryMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
+
+return;
+}
+
+try{
+
+const fileName =
+"gallery/" +
+Date.now() +
+"_" +
+file.name;
+
+const storageRef =
+ref(storage,fileName);
+
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
+
+showProgress(
+"galleryProgress",
+"galleryProgressBar"
+);
+
+uploadTask.on(
+"state_changed",
+
+(snapshot)=>{
+
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
+
+document.getElementById(
+"galleryProgressBar"
+).style.width =
+progress + "%";
+
+},
+
+(error)=>{
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"গ্যালারি ছবি আপলোড করা যায়নি।",
+"error"
+);
+
+},
+
+async()=>{
+
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
+
+await addDoc(
+collection(db,"gallery"),
+{
+
+imageUrl:url,
+
+storagePath:fileName,
+
+caption:caption,
+
+createdAt:
+Date.now(),
+
+timestamp:
+serverTimestamp()
+
+}
+);
+
+hideProgress(
+"galleryProgress"
+);
+
+showPhotoMessage(
+"galleryMessage",
+"✅ ছবি গ্যালারিতে Publish হয়েছে।",
+"success"
+);
+
+document.getElementById(
+"galleryPhotoInput"
+).value="";
+
+document.getElementById(
+"galleryCaption"
+).value="";
+
+loadGallery();
+
+}
+
+);
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"❌ ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
+
+
+// =================================================
+// LOAD GALLERY
+// =================================================
+
+async function loadGallery(){
+
+const container =
+document.getElementById(
+"adminGalleryList"
+);
+
+container.innerHTML=
+"গ্যালারি লোড হচ্ছে...";
+
+try{
+
+const q =
+query(
+collection(db,"gallery"),
+orderBy("createdAt","desc")
+);
+
+const snapshot =
+await getDocs(q);
+
+if(snapshot.empty){
+
+container.innerHTML=
+"<p>এখনও কোনো ছবি Publish করা হয়নি।</p>";
+
+return;
+}
+
+container.innerHTML="";
+
+snapshot.forEach(
+(item)=>{
+
+const data =
+item.data();
+
+const box =
+document.createElement("div");
+
+box.className=
+"gallery-admin-item";
+
+box.innerHTML=`
+
+<img
+src="${escapeHTML(
+data.imageUrl || ""
+)}"
+alt="School Image">
+
+<p>
+${escapeHTML(
+data.caption || "স্কুলের ছবি"
+)}
+</p>
+
+<button
+class="gallery-delete">
+🗑️ ছবি মুছুন
+</button>
+
+`;
+
+box
+.querySelector(
+".gallery-delete"
+)
+.addEventListener(
+"click",
+()=>deleteGalleryImage(
+item.id,
+data.storagePath
+)
+);
+
+container.appendChild(box);
+
+});
+
+}
+catch(error){
+
+console.error(error);
+
+container.innerHTML=
+"<p style='color:red;'>গ্যালারি লোড করা যাচ্ছে না।</p>";
+
+}
+
+}
+
+
+// =================================================
+// DELETE GALLERY
+// =================================================
+
+async function deleteGalleryImage(
+id,
+storagePath
+){
+
+if(!confirm(
+"আপনি কি এই ছবিটি মুছে ফেলতে চান?"
+)){
+
+return;
+
+}
+
+try{
+
+await deleteDoc(
+doc(db,"gallery",id)
+);
+
+if(storagePath){
+
+try{
+
+await deleteObject(
+ref(storage,storagePath)
+);
+
+}
+catch(storageError){
+
+console.warn(
+"Storage file delete error:",
+storageError
+);
+
+}
+
+}
+
+showPhotoMessage(
+"galleryMessage",
+"✅ ছবি মুছে ফেলা হয়েছে।",
+"success"
+);
+
+loadGallery();
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"❌ ছবি মুছে ফেলা যায়নি।",
+"error"
+);
+
+}
+
+}
+
+
+// =================================================
+// NOTICE ADD
+// =================================================
+
+addNoticeBtn.addEventListener(
+"click",
+async()=>{
+
+const title =
+document.getElementById(
+"noticeTitle"
+).value.trim();
+
+const text =
+document.getElementById(
+"noticeText"
+).value.trim();
+
+if(!title || !text){
+
+showMessage(
+"নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
+"error"
+);
+
+return;
+}
+
+addNoticeBtn.disabled=true;
+
+addNoticeBtn.innerText=
+"প্রকাশ হচ্ছে...";
+
+try{
+
+await addDoc(
+collection(db,"notices"),
+{
+
+title:title,
+
+text:text,
+
+createdAt:Date.now(),
+
+timestamp:
+serverTimestamp()
+
+}
+);
+
+document.getElementById(
+"noticeTitle"
+).value="";
+
+document.getElementById(
+"noticeText"
+).value="";
+
+showMessage(
+"✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
+"success"
+);
+
+await loadNotices();
+
+}
+catch(error){
+
+console.error(error);
+
+showMessage(
+"❌ নোটিশ প্রকাশ করা যায়নি।",
+"error"
+);
+
+}
+
+addNoticeBtn.disabled=false;
+
+addNoticeBtn.innerText=
+"📢 নোটিশ প্রকাশ করুন";
+
+});
+
+
+// =================================================
+// LOAD NOTICES
 // =================================================
 
 async function loadNotices(){
 
-  noticeList.innerHTML=
-  "<p>নোটিশ লোড হচ্ছে...</p>";
+noticeList.innerHTML=
+"<p>নোটিশ লোড হচ্ছে...</p>";
 
+try{
 
-  try{
+const q =
+query(
+collection(db,"notices"),
+orderBy("createdAt","desc")
+);
 
-    const q=query(
-      collection(db,"notices"),
-      orderBy("createdAt","desc")
-    );
+const snapshot =
+await getDocs(q);
 
+if(snapshot.empty){
 
-    const snapshot=
-    await getDocs(q);
+noticeList.innerHTML=
+"<p>এখনও কোনো নোটিশ প্রকাশ করা হয়নি।</p>";
 
+return;
 
-    if(snapshot.empty){
+}
 
-      noticeList.innerHTML=
-      "<p>এখনও কোনো নোটিশ প্রকাশ করা হয়নি।</p>";
+noticeList.innerHTML="";
 
-      return;
-    }
+snapshot.forEach(
+(item)=>{
 
+const data =
+item.data();
 
-    noticeList.innerHTML="";
+const div =
+document.createElement("div");
 
+div.className=
+"notice";
 
-    snapshot.forEach((item)=>{
+const date =
+data.createdAt
+?
+new Date(
+data.createdAt
+).toLocaleString("bn-BD")
+:
+"তারিখ নেই";
 
-      const data=item.data();
+div.innerHTML=`
 
+<h3>
+${escapeHTML(
+data.title || ""
+)}
+</h3>
 
-      const div=
-      document.createElement("div");
+<div class="notice-date">
+প্রকাশের সময়: ${date}
+</div>
 
-      div.className="notice";
+<div>
+${escapeHTML(
+data.text || ""
+).replace(
+/\n/g,
+"<br>"
+)}
+</div>
 
+<button class="delete-btn">
+🗑️ নোটিশ মুছুন
+</button>
 
-      const date=data.createdAt
-      ? new Date(data.createdAt)
-        .toLocaleString("bn-BD")
-      : "তারিখ নেই";
+`;
 
+div
+.querySelector(".delete-btn")
+.addEventListener(
+"click",
+()=>deleteNotice(
+item.id
+)
+);
 
-      div.innerHTML=`
+noticeList.appendChild(div);
 
-        <h3>
-          ${escapeHTML(data.title || "")}
-        </h3>
+});
 
-        <div class="notice-date">
-          প্রকাশের সময়: ${date}
-        </div>
+}
+catch(error){
 
-        <div>
-          ${escapeHTML(data.text || "")
-          .replace(/\n/g,"<br>")}
-        </div>
+console.error(error);
 
-        <button
-          class="delete-btn">
-          🗑️ নোটিশ মুছুন
-        </button>
+noticeList.innerHTML=
+"<p style='color:red;'>নোটিশ লোড করা যাচ্ছে না।</p>";
 
-      `;
-
-
-      div
-      .querySelector(".delete-btn")
-      .addEventListener(
-        "click",
-        ()=>deleteNotice(item.id)
-      );
-
-
-      noticeList.appendChild(div);
-
-    });
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    noticeList.innerHTML=`
-      <p style="color:red;">
-        নোটিশ লোড করা যাচ্ছে না।
-        Firebase Firestore Rules পরীক্ষা করুন।
-      </p>
-    `;
-
-  }
+}
 
 }
 
@@ -653,42 +1613,68 @@ async function loadNotices(){
 
 async function deleteNotice(id){
 
-  const confirmDelete=
-  confirm(
-    "আপনি কি এই নোটিশটি মুছে ফেলতে চান?"
-  );
+if(!confirm(
+"আপনি কি এই নোটিশটি মুছে ফেলতে চান?"
+)){
+
+return;
+
+}
+
+try{
+
+await deleteDoc(
+doc(db,"notices",id)
+);
+
+showMessage(
+"✅ নোটিশ মুছে ফেলা হয়েছে।",
+"success"
+);
+
+loadNotices();
+
+}
+catch(error){
+
+console.error(error);
+
+showMessage(
+"❌ নোটিশ মুছে ফেলা যায়নি।",
+"error"
+);
+
+}
+
+}
 
 
-  if(!confirmDelete)return;
+// =================================================
+// PROGRESS
+// =================================================
 
+function showProgress(
+progressId,
+barId
+){
 
-  try{
+document.getElementById(
+progressId
+).style.display="block";
 
-    await deleteDoc(
-      doc(db,"notices",id)
-    );
+document.getElementById(
+barId
+).style.width="0%";
 
+}
 
-    showMessage(
-      "✅ নোটিশ মুছে ফেলা হয়েছে।",
-      "success"
-    );
+function hideProgress(
+progressId
+){
 
-
-    loadNotices();
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    showMessage(
-      "❌ নোটিশ মুছে ফেলা যায়নি।",
-      "error"
-    );
-
-  }
+document.getElementById(
+progressId
+).style.display="none";
 
 }
 
@@ -697,39 +1683,79 @@ async function deleteNotice(id){
 // MESSAGE
 // =================================================
 
-function showMessage(text,type){
+function showMessage(
+text,
+type
+){
 
-  const box=
-  document.getElementById("message");
+const box =
+document.getElementById(
+"message"
+);
 
-  box.innerText=text;
+box.innerText=text;
 
-  box.className=
-  "message "+type;
+box.className=
+"message "+type;
 
-  box.style.display="block";
+box.style.display="block";
 
+setTimeout(
+()=>{
 
-  setTimeout(()=>{
+box.style.display="none";
 
-    box.style.display="none";
-
-  },4000);
+},
+4000
+);
 
 }
 
 
-function showLoginMessage(text,type){
+function showLoginMessage(
+text,
+type
+){
 
-  const box=
-  document.getElementById("loginMessage");
+const box =
+document.getElementById(
+"loginMessage"
+);
 
-  box.innerText=text;
+box.innerText=text;
 
-  box.className=
-  "message "+type;
+box.className=
+"message "+type;
 
-  box.style.display="block";
+box.style.display="block";
+
+}
+
+
+function showPhotoMessage(
+id,
+text,
+type
+){
+
+const box =
+document.getElementById(id);
+
+box.innerText=text;
+
+box.className=
+"message "+type;
+
+box.style.display="block";
+
+setTimeout(
+()=>{
+
+box.style.display="none";
+
+},
+5000
+);
 
 }
 
@@ -740,17 +1766,17 @@ function showLoginMessage(text,type){
 
 function escapeHTML(value){
 
-  return String(value)
+return String(value)
 
-  .replace(/&/g,"&amp;")
+.replace(/&/g,"&amp;")
 
-  .replace(/</g,"&lt;")
+.replace(/</g,"&lt;")
 
-  .replace(/>/g,"&gt;")
+.replace(/>/g,"&gt;")
 
-  .replace(/"/g,"&quot;")
+.replace(/"/g,"&quot;")
 
-  .replace(/'/g,"&#039;");
+.replace(/'/g,"&#039;");
 
 }
 
