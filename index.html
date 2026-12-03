@@ -1,1253 +1,1542 @@
 ```html
 <!DOCTYPE html>
 <html lang="bn">
-
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>ইসলামপুর উচ্চ বিদ্যালয় | নাঙ্গলকোট, কুমিল্লা</title>
-
-<meta name="description"
-      content="ইসলামপুর উচ্চ বিদ্যালয়, নাঙ্গলকোট, কুমিল্লা - বিদ্যালয়ের অফিসিয়াল ওয়েবসাইট">
-
+<title>Admin Panel | ইসলামপুর উচ্চ বিদ্যালয়</title>
 
 <style>
+*{box-sizing:border-box}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f3f6f4;
+  color:#222;
 }
 
-
-body {
-    font-family: Arial, "Noto Sans Bengali", sans-serif;
-    background: #f4f8f6;
-    color: #222;
-    line-height: 1.7;
+header{
+  background:#176b45;
+  color:white;
+  text-align:center;
+  padding:20px;
 }
 
+header h1{
+  margin:0;
+  font-size:25px;
+}
+
+header p{
+  margin:7px 0 0;
+}
+
+.container{
+  width:95%;
+  max-width:950px;
+  margin:25px auto;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  margin-bottom:20px;
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+h2{
+  color:#176b45;
+  margin-top:0;
+}
+
+label{
+  display:block;
+  margin-bottom:5px;
+  font-weight:bold;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+textarea{
+  min-height:140px;
+  resize:vertical;
+}
+
+button{
+  border:0;
+  border-radius:7px;
+  padding:11px 18px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.login-btn,
+.publish-btn{
+  background:#176b45;
+  color:white;
+}
+
+.login-btn:hover,
+.publish-btn:hover{
+  background:#104d33;
+}
+
+.logout-btn{
+  background:#d32f2f;
+  color:white;
+  float:right;
+}
+
+.website-btn{
+  display:inline-block;
+  background:#176b45;
+  color:white;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:7px;
+}
+
+.notice{
+  border-left:5px solid #176b45;
+  background:#fafafa;
+  padding:16px;
+  margin-bottom:15px;
+  border-radius:7px;
+}
+
+.notice h3{
+  margin:0 0 8px;
+  color:#176b45;
+}
+
+.notice-date{
+  color:#777;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.delete-btn{
+  background:#d32f2f;
+  color:white;
+  margin-top:12px;
+}
+
+.message{
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:15px;
+  display:none;
+}
+
+.success{
+  background:#dff5e7;
+  color:#176b45;
+}
+
+.error{
+  background:#ffe0e0;
+  color:#b00020;
+}
+
+#adminPanel{
+  display:none;
+}
+
+.topbar{
+  overflow:hidden;
+}
 
 /* =========================
-   Header
+   Image Upload
 ========================= */
 
-header {
-    background: linear-gradient(135deg, #006a4e, #00875f);
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
+.image-preview{
+  width:100%;
+  max-width:300px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  border:2px solid #ddd;
+  display:none;
+  margin:10px 0 15px;
 }
 
-
-.school-logo {
-    width: 90px;
-    height: 90px;
-    margin: auto;
-    border-radius: 50%;
-    background: white;
-    color: #006a4e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 42px;
-    font-weight: bold;
-    border: 4px solid white;
+.gallery-admin{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-top:15px;
 }
 
-
-header h1 {
-    margin-top: 12px;
-    font-size: 32px;
+.gallery-admin-item{
+  background:#f7f7f7;
+  padding:10px;
+  border-radius:10px;
 }
 
-
-header p {
-    font-size: 17px;
-    margin-top: 5px;
+.gallery-admin-item img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
 }
 
-
-/* =========================
-   Navigation
-========================= */
-
-nav {
-    background: #004d3a;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+.gallery-admin-item p{
+  margin:8px 0;
+  font-weight:bold;
 }
 
-
-nav ul {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+.gallery-delete{
+  background:#d32f2f;
+  color:white;
+  width:100%;
 }
 
-
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 14px 18px;
-    display: block;
-    font-weight: bold;
+.current-image{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  display:none;
+  border:4px solid #176b45;
+  margin-bottom:15px;
 }
 
-
-nav a:hover {
-    background: #00765a;
+.school-current-image{
+  width:100%;
+  max-width:350px;
+  height:220px;
+  object-fit:cover;
+  display:none;
+  border-radius:10px;
+  border:3px solid #176b45;
+  margin-bottom:15px;
 }
 
-
-/* =========================
-   Hero
-========================= */
-
-.hero {
-    min-height: 400px;
-
-    background:
-        linear-gradient(
-            rgba(0,80,60,0.75),
-            rgba(0,80,60,0.75)
-        ),
-        url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80");
-
-    background-size: cover;
-    background-position: center;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-    color: white;
-    padding: 40px 20px;
+.progress{
+  width:100%;
+  height:8px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  display:none;
+  margin-bottom:15px;
 }
 
-
-.hero-content {
-    max-width: 850px;
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#176b45;
 }
 
-
-.hero h2 {
-    font-size: 42px;
-    margin-bottom: 15px;
+.section-note{
+  background:#eef8f3;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:15px;
 }
 
-
-.hero p {
-    font-size: 20px;
-    margin-bottom: 25px;
-}
-
-
-.btn {
-    display: inline-block;
-    background: #16a05d;
-    color: white;
-    text-decoration: none;
-    padding: 12px 25px;
-    border-radius: 6px;
-    font-weight: bold;
-    margin: 5px;
-}
-
-
-.btn:hover {
-    background: #0d824b;
-}
-
-
-/* =========================
-   Sections
-========================= */
-
-section {
-    padding: 55px 20px;
-}
-
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-}
-
-
-.section-title {
-    text-align: center;
-    color: #006a4e;
-    font-size: 30px;
-    margin-bottom: 35px;
-}
-
-
-/* =========================
-   Cards
-========================= */
-
-.cards {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow:
-        0 4px 15px rgba(0,0,0,0.08);
-    text-align: center;
-}
-
-
-.card h3 {
-    color: #006a4e;
-    margin-bottom: 10px;
-}
-
-
-.icon {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-
-/* =========================
-   About
-========================= */
-
-.about {
-    background: white;
-}
-
-
-.about-box {
-    max-width: 900px;
-    margin: auto;
-    text-align: center;
-    font-size: 18px;
-}
-
-
-/* =========================
-   Notice
-========================= */
-
-.notice-area {
-    background: #eef8f3;
-}
-
-
-.notice {
-    background: white;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-left: 5px solid #00875f;
-    border-radius: 6px;
-}
-
-
-.notice h3,
-.notice strong {
-    color: #006a4e;
-}
-
-
-.notice p {
-    margin-top: 7px;
-}
-
-
-.notice small {
-    color: #666;
-}
-
-
-/* Notice Loading */
-
-.notice-loading {
-    text-align: center;
-    padding: 20px;
-    color: #666;
-}
-
-
-/* Notice Error */
-
-.notice-error {
-    text-align: center;
-    padding: 20px;
-    color: #b00020;
-}
-
-
-/* =========================
-   Principal
-========================= */
-
-.principal-box {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 30px;
-    align-items: center;
-
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-
-    box-shadow:
-        0 4px 15px rgba(0,0,0,0.08);
-}
-
-
-.principal-photo {
-    width: 180px;
-    height: 180px;
-    background: #dff3eb;
-    border-radius: 50%;
-    margin: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 65px;
-}
-
-
-.principal-text h3 {
-    color: #006a4e;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-
-/* =========================
-   Contact
-========================= */
-
-.contact {
-    background: #006a4e;
-    color: white;
-}
-
-
-.contact .section-title {
-    color: white;
-}
-
-
-.contact-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-
-.contact-card {
-    background: rgba(255,255,255,0.1);
-    padding: 25px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-
-.contact-card h3 {
-    margin-bottom: 8px;
-}
-
-
-/* =========================
-   Footer
-========================= */
-
-footer {
-    background: #003d2e;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-
-footer p {
-    margin: 5px 0;
-}
-
-
-/* =========================
-   Mobile
-========================= */
-
-@media (max-width: 700px) {
-
-    header h1 {
-        font-size: 25px;
-    }
-
-    .hero {
-        min-height: 350px;
-    }
-
-    .hero h2 {
-        font-size: 30px;
-    }
-
-    .hero p {
-        font-size: 17px;
-    }
-
-    nav a {
-        padding: 10px 12px;
-        font-size: 14px;
-    }
-
-    .principal-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
+@media(max-width:600px){
+
+  header h1{
+    font-size:20px;
+  }
+
+  .logout-btn{
+    float:none;
+    margin-top:10px;
+  }
 
 }
-
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================
-     Header
-========================= -->
-
 <header>
-
-    <div class="school-logo">
-        ই
-    </div>
-
-    <h1>
-        ইসলামপুর উচ্চ বিদ্যালয়
-    </h1>
-
-    <p>
-        নাঙ্গলকোট, কুমিল্লা
-    </p>
-
-    <p>
-        শিক্ষাই জাতির মেরুদণ্ড
-    </p>
-
+  <h1>🏫 ইসলামপুর উচ্চ বিদ্যালয়</h1>
+  <p>অ্যাডমিন প্যানেল</p>
 </header>
 
+<div class="container">
 
-<!-- =========================
-     Navigation
-========================= -->
+<!-- LOGIN -->
 
-<nav>
+<div class="card" id="loginPanel">
 
-    <ul>
+<h2>🔐 Admin Login</h2>
 
-        <li>
-            <a href="#home">হোম</a>
-        </li>
+<div id="loginMessage" class="message"></div>
 
-        <li>
-            <a href="#about">বিদ্যালয় সম্পর্কে</a>
-        </li>
+<label>ই-মেইল</label>
 
-        <li>
-            <a href="#notice">নোটিশ</a>
-        </li>
+<input
+type="email"
+id="email"
+placeholder="Admin Email">
 
-        <li>
-            <a href="#principal">প্রধান শিক্ষক</a>
-        </li>
+<label>পাসওয়ার্ড</label>
 
-        <li>
-            <a href="#facilities">সুবিধাসমূহ</a>
-        </li>
+<input
+type="password"
+id="password"
+placeholder="Password">
 
-        <li>
-            <a href="#contact">যোগাযোগ</a>
-        </li>
+<button
+class="login-btn"
+id="loginBtn">
+লগইন
+</button>
 
-        <li>
-            <a href="admin.html">অ্যাডমিন</a>
-        </li>
-
-    </ul>
-
-</nav>
+</div>
 
 
-<!-- =========================
-     Hero
-========================= -->
+<!-- ADMIN PANEL -->
 
-<section class="hero" id="home">
+<div id="adminPanel">
 
-    <div class="hero-content">
+<div class="card topbar">
 
-        <h2>
-            ইসলামপুর উচ্চ বিদ্যালয়ে স্বাগতম
-        </h2>
+<a href="index.html" class="website-btn">
+🌐 ওয়েবসাইট
+</a>
 
-        <p>
-            জ্ঞান, নৈতিকতা ও আদর্শ শিক্ষার মাধ্যমে
-            একটি সুন্দর ভবিষ্যৎ গড়ে তোলাই আমাদের লক্ষ্য।
-        </p>
+<button
+class="logout-btn"
+id="logoutBtn">
+Logout
+</button>
 
-        <a href="#about" class="btn">
-            বিদ্যালয় সম্পর্কে
-        </a>
-
-        <a href="#notice" class="btn">
-            নোটিশ দেখুন
-        </a>
-
-    </div>
-
-</section>
+</div>
 
 
 <!-- =========================
-     About
+     ADMIN PHOTO
 ========================= -->
 
-<section class="about" id="about">
+<div class="card">
 
-    <div class="container">
+<h2>👨‍💼 অ্যাডমিন / প্রধান শিক্ষকের ছবি</h2>
 
-        <h2 class="section-title">
-            আমাদের বিদ্যালয়
-        </h2>
+<div class="section-note">
+এই ছবি পাবলিক ওয়েবসাইটের “প্রধান শিক্ষক” অংশে দেখা যাবে।
+</div>
 
-        <div class="about-box">
+<div id="adminPhotoMessage" class="message"></div>
 
-            <p>
-                ইসলামপুর উচ্চ বিদ্যালয় নাঙ্গলকোট,
-                কুমিল্লায় অবস্থিত একটি শিক্ষা প্রতিষ্ঠান।
-                শিক্ষার্থীদের জ্ঞান, দক্ষতা, নৈতিকতা ও
-                মানবিক মূল্যবোধে সমৃদ্ধ করে গড়ে তোলাই
-                আমাদের প্রধান উদ্দেশ্য।
-            </p>
+<img
+id="currentAdminPhoto"
+class="current-image"
+alt="Admin Photo">
 
-            <br>
+<label>ছবি নির্বাচন করুন</label>
 
-            <p>
-                আধুনিক ও মানসম্মত শিক্ষার পাশাপাশি
-                শিক্ষার্থীদের সৃজনশীলতা, খেলাধুলা এবং
-                সহশিক্ষামূলক কার্যক্রমে অংশগ্রহণের
-                সুযোগ তৈরি করা আমাদের অন্যতম লক্ষ্য।
-            </p>
+<input
+type="file"
+id="adminPhotoInput"
+accept="image/*">
 
-        </div>
+<div class="progress" id="adminProgress">
+<div class="progress-bar" id="adminProgressBar"></div>
+</div>
 
-    </div>
+<button
+class="publish-btn"
+id="uploadAdminPhotoBtn">
+👨‍💼 অ্যাডমিনের ছবি Publish করুন
+</button>
 
-</section>
+</div>
 
 
 <!-- =========================
-     NOTICE BOARD
+     SCHOOL PHOTO
 ========================= -->
 
-<section class="notice-area" id="notice">
+<div class="card">
 
-    <div class="container">
+<h2>🏫 স্কুলের প্রধান ছবি</h2>
 
-        <h2 class="section-title">
-            📢 নোটিশ বোর্ড
-        </h2>
+<div class="section-note">
+এই ছবি স্কুলের পাবলিক ওয়েবসাইটে “স্কুলের ছবি” হিসেবে দেখানো হবে।
+</div>
 
+<div id="schoolPhotoMessage" class="message"></div>
 
-        <div id="publicNoticeList">
+<img
+id="currentSchoolPhoto"
+class="school-current-image"
+alt="School Photo">
 
-            <div class="notice-loading">
-                নোটিশ লোড হচ্ছে...
-            </div>
+<label>স্কুলের ছবি নির্বাচন করুন</label>
 
-        </div>
+<input
+type="file"
+id="schoolPhotoInput"
+accept="image/*">
 
-    </div>
+<div class="progress" id="schoolProgress">
+<div class="progress-bar" id="schoolProgressBar"></div>
+</div>
 
-</section>
+<button
+class="publish-btn"
+id="uploadSchoolPhotoBtn">
+🏫 স্কুলের ছবি Publish করুন
+</button>
+
+</div>
 
 
 <!-- =========================
-     Principal
+     GALLERY
 ========================= -->
 
-<section id="principal">
+<div class="card">
 
-    <div class="container">
+<h2>📸 স্কুলের ছবি গ্যালারি</h2>
 
-        <h2 class="section-title">
-            প্রধান শিক্ষক
-        </h2>
+<div class="section-note">
+এখান থেকে একাধিক স্কুলের ছবি প্রকাশ করতে পারবেন।
+</div>
 
+<div id="galleryMessage" class="message"></div>
 
-        <div class="principal-box">
+<label>ছবি নির্বাচন করুন</label>
 
-            <div class="principal-photo">
-                👨‍🏫
-            </div>
+<input
+type="file"
+id="galleryPhotoInput"
+accept="image/*">
 
+<label>ছবির ক্যাপশন</label>
 
-            <div class="principal-text">
+<input
+type="text"
+id="galleryCaption"
+placeholder="যেমন: বিদ্যালয়ের মাঠ">
 
-                <h3>
-                    প্রধান শিক্ষকের বাণী
-                </h3>
+<div class="progress" id="galleryProgress">
+<div class="progress-bar" id="galleryProgressBar"></div>
+</div>
 
-                <p>
-                    প্রিয় শিক্ষার্থীরা, শিক্ষা মানুষের জীবনকে
-                    আলোকিত করে। তোমাদের জ্ঞান, দক্ষতা ও
-                    নৈতিক মূল্যবোধে সমৃদ্ধ হয়ে দেশ ও সমাজের
-                    কল্যাণে কাজ করতে হবে।
-                </p>
+<button
+class="publish-btn"
+id="uploadGalleryBtn">
+📸 গ্যালারিতে Publish করুন
+</button>
 
-                <br>
+<h3 style="margin-top:25px;color:#176b45;">
+প্রকাশিত গ্যালারি
+</h3>
 
-                <p>
-                    ইসলামপুর উচ্চ বিদ্যালয় তোমাদের সুন্দর
-                    ভবিষ্যৎ গঠনের জন্য সর্বদা কাজ করে যাচ্ছে।
-                </p>
+<div
+id="adminGalleryList"
+class="gallery-admin">
+লোড হচ্ছে...
+</div>
 
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+</div>
 
 
 <!-- =========================
-     Facilities
+     NOTICE
 ========================= -->
 
-<section id="facilities" class="about">
+<div class="card">
 
-    <div class="container">
+<h2>📢 নতুন নোটিশ প্রকাশ</h2>
 
-        <h2 class="section-title">
-            আমাদের সুবিধাসমূহ
-        </h2>
+<div id="message" class="message"></div>
 
+<label>নোটিশের শিরোনাম</label>
 
-        <div class="cards">
+<input
+type="text"
+id="noticeTitle"
+placeholder="নোটিশের শিরোনাম লিখুন">
 
+<label>নোটিশের বিস্তারিত</label>
 
-            <div class="card">
+<textarea
+id="noticeText"
+placeholder="নোটিশের বিস্তারিত লিখুন..."></textarea>
 
-                <div class="icon">
-                    📚
-                </div>
+<button
+class="publish-btn"
+id="addNoticeBtn">
+📢 নোটিশ প্রকাশ করুন
+</button>
 
-                <h3>
-                    মানসম্মত শিক্ষা
-                </h3>
+</div>
 
-                <p>
-                    শিক্ষার্থীদের জন্য মানসম্মত ও
-                    আধুনিক শিক্ষা।
-                </p>
 
-            </div>
+<!-- NOTICE LIST -->
 
+<div class="card">
 
-            <div class="card">
+<h2>📋 প্রকাশিত সকল নোটিশ</h2>
 
-                <div class="icon">
-                    🔬
-                </div>
+<div id="noticeList">
+নোটিশ লোড হচ্ছে...
+</div>
 
-                <h3>
-                    বিজ্ঞান শিক্ষা
-                </h3>
+</div>
 
-                <p>
-                    বিজ্ঞানভিত্তিক শিক্ষা ও ব্যবহারিক
-                    জ্ঞান অর্জনের সুযোগ।
-                </p>
+</div>
 
-            </div>
+</div>
 
-
-            <div class="card">
-
-                <div class="icon">
-                    ⚽
-                </div>
-
-                <h3>
-                    খেলাধুলা
-                </h3>
-
-                <p>
-                    শিক্ষার্থীদের শারীরিক ও মানসিক
-                    বিকাশে খেলাধুলা।
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div class="icon">
-                    💻
-                </div>
-
-                <h3>
-                    ডিজিটাল শিক্ষা
-                </h3>
-
-                <p>
-                    প্রযুক্তি ব্যবহার করে আধুনিক
-                    শিক্ষার ব্যবস্থা।
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     Goal
-========================= -->
-
-<section>
-
-    <div class="container">
-
-        <h2 class="section-title">
-            আমাদের লক্ষ্য
-        </h2>
-
-
-        <div class="cards">
-
-
-            <div class="card">
-
-                <div class="icon">
-                    🎓
-                </div>
-
-                <h3>
-                    সুশিক্ষা
-                </h3>
-
-                <p>
-                    জ্ঞান ও নৈতিকতার সমন্বয়ে
-                    শিক্ষার্থী তৈরি করা।
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div class="icon">
-                    🌱
-                </div>
-
-                <h3>
-                    সৃজনশীলতা
-                </h3>
-
-                <p>
-                    শিক্ষার্থীদের প্রতিভা ও
-                    সৃজনশীলতা বিকাশ করা।
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <div class="icon">
-                    🇧🇩
-                </div>
-
-                <h3>
-                    দেশপ্রেম
-                </h3>
-
-                <p>
-                    দেশ ও মানুষের প্রতি দায়িত্বশীল
-                    নাগরিক তৈরি করা।
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     Contact
-========================= -->
-
-<section class="contact" id="contact">
-
-    <div class="container">
-
-        <h2 class="section-title">
-            যোগাযোগ
-        </h2>
-
-
-        <div class="contact-grid">
-
-
-            <div class="contact-card">
-
-                <h3>
-                    📍 ঠিকানা
-                </h3>
-
-                <p>
-                    ইসলামপুর উচ্চ বিদ্যালয়<br>
-                    নাঙ্গলকোট, কুমিল্লা<br>
-                    বাংলাদেশ
-                </p>
-
-            </div>
-
-
-            <div class="contact-card">
-
-                <h3>
-                    📞 ফোন
-                </h3>
-
-                <p>
-                    বিদ্যালয়ের ফোন নম্বর<br>
-                    শীঘ্রই যুক্ত করা হবে
-                </p>
-
-            </div>
-
-
-            <div class="contact-card">
-
-                <h3>
-                    ✉️ ই-মেইল
-                </h3>
-
-                <p>
-                    বিদ্যালয়ের ই-মেইল<br>
-                    শীঘ্রই যুক্ত করা হবে
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     Footer
-========================= -->
-
-<footer>
-
-    <p>
-        © 2026 ইসলামপুর উচ্চ বিদ্যালয়
-    </p>
-
-    <p>
-        নাঙ্গলকোট, কুমিল্লা
-    </p>
-
-    <p>
-        সকল অধিকার সংরক্ষিত
-    </p>
-
-</footer>
-
-
-<!-- =====================================================
-     🔥 FIREBASE PUBLIC NOTICE SYSTEM
-===================================================== -->
 
 <script type="module">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+initializeApp
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-    getFirestore,
-    collection,
-    onSnapshot
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
 }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc,
+query,
+orderBy,
+serverTimestamp,
+setDoc,
+getDoc
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {
+getStorage,
+ref,
+uploadBytesResumable,
+getDownloadURL,
+deleteObject
+}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 
 
-// =====================================================
-// 🔥 আপনার দেওয়া Firebase Configuration
-// =====================================================
+// =================================================
+// FIREBASE CONFIG
+// =================================================
 
 const firebaseConfig = {
 
-    apiKey:
-        "AIzaSyA2wlnF8xt0mg9xu0-5-MK3tFWNrnSnZ6s",
+apiKey:
+"AIzaSyA2wlnF8xt0mg9xu0-5-MK3tFWNrnSnZ6s",
 
-    authDomain:
-        "islampur-high-school.firebaseapp.com",
+authDomain:
+"islampur-high-school.firebaseapp.com",
 
-    projectId:
-        "islampur-high-school",
+projectId:
+"islampur-high-school",
 
-    storageBucket:
-        "islampur-high-school.firebasestorage.app",
+storageBucket:
+"islampur-high-school.firebasestorage.app",
 
-    messagingSenderId:
-        "297154458391",
+messagingSenderId:
+"297154458391",
 
-    appId:
-        "1:297154458391:web:e61260601c332647f3bd52",
+appId:
+"1:297154458391:web:e61260601c332647f3bd52",
 
-    measurementId:
-        "G-0JN0NZ0LEG"
+measurementId:
+"G-0JN0NZ0LEG"
 
 };
 
 
-// =====================================================
-// Firebase চালু
-// =====================================================
+// =================================================
+// FIREBASE START
+// =================================================
 
 const app =
-    initializeApp(firebaseConfig);
+initializeApp(firebaseConfig);
 
-
-// =====================================================
-// Firestore চালু
-// =====================================================
+const auth =
+getAuth(app);
 
 const db =
-    getFirestore(app);
+getFirestore(app);
+
+const storage =
+getStorage(app);
 
 
-// =====================================================
-// Notice Collection
-// =====================================================
+// =================================================
+// ELEMENTS
+// =================================================
 
-const noticesRef =
-    collection(db, "notices");
+const loginPanel =
+document.getElementById("loginPanel");
+
+const adminPanel =
+document.getElementById("adminPanel");
+
+const loginBtn =
+document.getElementById("loginBtn");
+
+const logoutBtn =
+document.getElementById("logoutBtn");
+
+const addNoticeBtn =
+document.getElementById("addNoticeBtn");
+
+const noticeList =
+document.getElementById("noticeList");
 
 
-// =====================================================
-// Public Notice Container
-// =====================================================
+// =================================================
+// LOGIN
+// =================================================
 
-const publicNoticeList =
-    document.getElementById(
-        "publicNoticeList"
-    );
+loginBtn.addEventListener(
+"click",
+async()=>{
 
+const email =
+document.getElementById("email")
+.value.trim();
 
-// =====================================================
-// নিরাপদভাবে HTML দেখানো
-// =====================================================
+const password =
+document.getElementById("password")
+.value;
 
-function escapeHTML(text) {
+if(!email || !password){
 
-    const div =
-        document.createElement("div");
+showLoginMessage(
+"ই-মেইল এবং পাসওয়ার্ড দিন।",
+"error"
+);
 
-    div.textContent =
-        text == null ? "" : String(text);
-
-    return div.innerHTML;
+return;
 }
 
+loginBtn.disabled=true;
 
-// =====================================================
-// তারিখ তৈরি
-// =====================================================
+loginBtn.innerText=
+"লগইন হচ্ছে...";
 
-function formatDate(data) {
+try{
 
-    if (data.createdAt) {
+await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
 
-        const date =
-            new Date(data.createdAt);
+}
+catch(error){
 
-        return date.toLocaleDateString(
-            "bn-BD",
-            {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            }
-        );
+console.error(error);
 
-    }
-
-
-    if (data.date) {
-
-        return data.date;
-
-    }
-
-
-    return "তারিখ উল্লেখ নেই";
+showLoginMessage(
+"User ID অথবা Password ভুল।",
+"error"
+);
 
 }
 
+loginBtn.disabled=false;
 
-// =====================================================
-// 🔥 Firebase থেকে Live Notice
-// =====================================================
+loginBtn.innerText="লগইন";
 
-onSnapshot(
+});
 
-    noticesRef,
 
-    function(snapshot) {
+// =================================================
+// AUTH CHECK
+// =================================================
 
-        if (!publicNoticeList) {
-            return;
-        }
+onAuthStateChanged(
+auth,
+(user)=>{
 
+if(user){
 
-        publicNoticeList.innerHTML = "";
+loginPanel.style.display="none";
 
+adminPanel.style.display="block";
 
-        // কোনো নোটিশ না থাকলে
+loadNotices();
 
-        if (snapshot.empty) {
+loadAdminPhoto();
 
-            publicNoticeList.innerHTML = `
+loadSchoolPhoto();
 
-                <div class="notice">
+loadGallery();
 
-                    <p>
-                        এখনো কোনো নোটিশ প্রকাশ করা হয়নি।
-                    </p>
+}
+else{
 
-                </div>
+loginPanel.style.display="block";
 
-            `;
+adminPanel.style.display="none";
 
-            return;
-        }
+}
 
+});
 
-        const notices = [];
 
+// =================================================
+// LOGOUT
+// =================================================
 
-        // Firebase documents সংগ্রহ
+logoutBtn.addEventListener(
+"click",
+async()=>{
 
-        snapshot.forEach(
-            function(item) {
+await signOut(auth);
 
-                const data =
-                    item.data();
+});
 
 
-                notices.push({
+// =================================================
+// ADMIN PHOTO UPLOAD
+// =================================================
 
-                    id:
-                        item.id,
+document
+.getElementById("uploadAdminPhotoBtn")
+.addEventListener(
+"click",
+async()=>{
 
-                    title:
-                        data.title || "নোটিশ",
+const file =
+document
+.getElementById("adminPhotoInput")
+.files[0];
 
-                    description:
-                        data.description ||
-                        data.text ||
-                        "",
+if(!file){
 
-                    date:
-                        data.date || "",
+showPhotoMessage(
+"adminPhotoMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
 
-                    createdAt:
-                        data.createdAt || 0
+return;
+}
 
-                });
+if(!file.type.startsWith("image/")){
 
-            }
-        );
+showPhotoMessage(
+"adminPhotoMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
 
+return;
+}
 
-        // =================================================
-        // নতুন নোটিশ আগে দেখানো
-        // =================================================
+try{
 
-        notices.sort(
-            function(a, b) {
+const fileName =
+"adminPhotos/" +
+Date.now() +
+"_" +
+file.name;
 
-                let timeA = 0;
+const storageRef =
+ref(storage,fileName);
 
-                let timeB = 0;
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
 
+showProgress(
+"adminProgress",
+"adminProgressBar"
+);
 
-                if (
-                    typeof a.createdAt ===
-                    "number"
-                ) {
+uploadTask.on(
+"state_changed",
 
-                    timeA =
-                        a.createdAt;
+(snapshot)=>{
 
-                }
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
 
+document.getElementById(
+"adminProgressBar"
+).style.width =
+progress + "%";
 
-                if (
-                    typeof b.createdAt ===
-                    "number"
-                ) {
+},
 
-                    timeB =
-                        b.createdAt;
+(error)=>{
 
-                }
+console.error(error);
 
+showPhotoMessage(
+"adminPhotoMessage",
+"ছবি আপলোড করা যায়নি। Storage Rules পরীক্ষা করুন।",
+"error"
+);
 
-                return timeB - timeA;
+},
 
-            }
-        );
+async()=>{
 
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
 
-        // =================================================
-        // Notice Display
-        // =================================================
+await setDoc(
+doc(db,"siteSettings","admin"),
+{
 
-        notices.forEach(
-            function(notice) {
+imageUrl:url,
 
-                const noticeBox =
-                    document.createElement("div");
+storagePath:fileName,
 
+updatedAt:
+serverTimestamp()
 
-                noticeBox.className =
-                    "notice";
+}
+);
 
+hideProgress(
+"adminProgress"
+);
 
-                const title =
-                    escapeHTML(
-                        notice.title
-                    );
+showPhotoMessage(
+"adminPhotoMessage",
+"✅ অ্যাডমিনের ছবি সফলভাবে Publish হয়েছে।",
+"success"
+);
 
+document.getElementById(
+"adminPhotoInput"
+).value="";
 
-                const description =
-                    escapeHTML(
-                        notice.description
-                    )
-                    .replace(
-                        /\n/g,
-                        "<br>"
-                    );
+loadAdminPhoto();
 
-
-                const date =
-                    escapeHTML(
-                        formatDate(notice)
-                    );
-
-
-                noticeBox.innerHTML = `
-
-                    <strong>
-                        📢 ${title}
-                    </strong>
-
-                    <p>
-                        ${description}
-                    </p>
-
-                    <small>
-                        প্রকাশের তারিখ:
-                        ${date}
-                    </small>
-
-                `;
-
-
-                publicNoticeList.appendChild(
-                    noticeBox
-                );
-
-            }
-        );
-
-    },
-
-
-    // =================================================
-    // Firebase Error
-    // =================================================
-
-    function(error) {
-
-        console.error(
-            "Firestore Error:",
-            error
-        );
-
-
-        if (publicNoticeList) {
-
-            publicNoticeList.innerHTML = `
-
-                <div class="notice-error">
-
-                    ❌ নোটিশ লোড করা যাচ্ছে না।
-
-                    <br>
-
-                    Firebase Firestore সংযোগ
-                    অথবা Rules পরীক্ষা করুন।
-
-                </div>
-
-            `;
-
-        }
-
-    }
+}
 
 );
 
-</script>
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"adminPhotoMessage",
+"❌ ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
 
 
-</body>
+// =================================================
+// SCHOOL PHOTO UPLOAD
+// =================================================
 
-</html>
-```
+document
+.getElementById("uploadSchoolPhotoBtn")
+.addEventListener(
+"click",
+async()=>{
+
+const file =
+document
+.getElementById("schoolPhotoInput")
+.files[0];
+
+if(!file){
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
+
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
+
+return;
+}
+
+try{
+
+const fileName =
+"schoolPhotos/" +
+Date.now() +
+"_" +
+file.name;
+
+const storageRef =
+ref(storage,fileName);
+
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
+
+showProgress(
+"schoolProgress",
+"schoolProgressBar"
+);
+
+uploadTask.on(
+"state_changed",
+
+(snapshot)=>{
+
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
+
+document.getElementById(
+"schoolProgressBar"
+).style.width =
+progress + "%";
+
+},
+
+(error)=>{
+
+console.error(error);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"ছবি আপলোড করা যায়নি। Storage Rules পরীক্ষা করুন।",
+"error"
+);
+
+},
+
+async()=>{
+
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
+
+await setDoc(
+doc(db,"siteSettings","school"),
+{
+
+imageUrl:url,
+
+storagePath:fileName,
+
+updatedAt:
+serverTimestamp()
+
+}
+);
+
+hideProgress(
+"schoolProgress"
+);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"✅ স্কুলের ছবি সফলভাবে Publish হয়েছে।",
+"success"
+);
+
+document.getElementById(
+"schoolPhotoInput"
+).value="";
+
+loadSchoolPhoto();
+
+}
+
+);
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"schoolPhotoMessage",
+"❌ স্কুলের ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
+
+
+// =================================================
+// LOAD ADMIN PHOTO
+// =================================================
+
+async function loadAdminPhoto(){
+
+try{
+
+const snapshot =
+await getDoc(
+doc(db,"siteSettings","admin")
+);
+
+if(snapshot.exists()){
+
+const data =
+snapshot.data();
+
+if(data.imageUrl){
+
+const img =
+document.getElementById(
+"currentAdminPhoto"
+);
+
+img.src=data.imageUrl;
+
+img.style.display="block";
+
+}
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+// =================================================
+// LOAD SCHOOL PHOTO
+// =================================================
+
+async function loadSchoolPhoto(){
+
+try{
+
+const snapshot =
+await getDoc(
+doc(db,"siteSettings","school")
+);
+
+if(snapshot.exists()){
+
+const data =
+snapshot.data();
+
+if(data.imageUrl){
+
+const img =
+document.getElementById(
+"currentSchoolPhoto"
+);
+
+img.src=data.imageUrl;
+
+img.style.display="block";
+
+}
+
+}
+
+}
+catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+// =================================================
+// GALLERY UPLOAD
+// =================================================
+
+document
+.getElementById("uploadGalleryBtn")
+.addEventListener(
+"click",
+async()=>{
+
+const file =
+document
+.getElementById("galleryPhotoInput")
+.files[0];
+
+const caption =
+document
+.getElementById("galleryCaption")
+.value.trim();
+
+if(!file){
+
+showPhotoMessage(
+"galleryMessage",
+"প্রথমে একটি ছবি নির্বাচন করুন।",
+"error"
+);
+
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+showPhotoMessage(
+"galleryMessage",
+"শুধু ছবি আপলোড করা যাবে।",
+"error"
+);
+
+return;
+}
+
+try{
+
+const fileName =
+"gallery/" +
+Date.now() +
+"_" +
+file.name;
+
+const storageRef =
+ref(storage,fileName);
+
+const uploadTask =
+uploadBytesResumable(
+storageRef,
+file
+);
+
+showProgress(
+"galleryProgress",
+"galleryProgressBar"
+);
+
+uploadTask.on(
+"state_changed",
+
+(snapshot)=>{
+
+const progress =
+(snapshot.bytesTransferred /
+snapshot.totalBytes) * 100;
+
+document.getElementById(
+"galleryProgressBar"
+).style.width =
+progress + "%";
+
+},
+
+(error)=>{
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"গ্যালারি ছবি আপলোড করা যায়নি।",
+"error"
+);
+
+},
+
+async()=>{
+
+const url =
+await getDownloadURL(
+uploadTask.snapshot.ref
+);
+
+await addDoc(
+collection(db,"gallery"),
+{
+
+imageUrl:url,
+
+storagePath:fileName,
+
+caption:caption,
+
+createdAt:
+Date.now(),
+
+timestamp:
+serverTimestamp()
+
+}
+);
+
+hideProgress(
+"galleryProgress"
+);
+
+showPhotoMessage(
+"galleryMessage",
+"✅ ছবি গ্যালারিতে Publish হয়েছে।",
+"success"
+);
+
+document.getElementById(
+"galleryPhotoInput"
+).value="";
+
+document.getElementById(
+"galleryCaption"
+).value="";
+
+loadGallery();
+
+}
+
+);
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"❌ ছবি Publish করা যায়নি।",
+"error"
+);
+
+}
+
+});
+
+
+// =================================================
+// LOAD GALLERY
+// =================================================
+
+async function loadGallery(){
+
+const container =
+document.getElementById(
+"adminGalleryList"
+);
+
+container.innerHTML=
+"গ্যালারি লোড হচ্ছে...";
+
+try{
+
+const q =
+query(
+collection(db,"gallery"),
+orderBy("createdAt","desc")
+);
+
+const snapshot =
+await getDocs(q);
+
+if(snapshot.empty){
+
+container.innerHTML=
+"<p>এখনও কোনো ছবি Publish করা হয়নি।</p>";
+
+return;
+}
+
+container.innerHTML="";
+
+snapshot.forEach(
+(item)=>{
+
+const data =
+item.data();
+
+const box =
+document.createElement("div");
+
+box.className=
+"gallery-admin-item";
+
+box.innerHTML=`
+
+<img
+src="${escapeHTML(
+data.imageUrl || ""
+)}"
+alt="School Image">
+
+<p>
+${escapeHTML(
+data.caption || "স্কুলের ছবি"
+)}
+</p>
+
+<button
+class="gallery-delete">
+🗑️ ছবি মুছুন
+</button>
+
+`;
+
+box
+.querySelector(
+".gallery-delete"
+)
+.addEventListener(
+"click",
+()=>deleteGalleryImage(
+item.id,
+data.storagePath
+)
+);
+
+container.appendChild(box);
+
+});
+
+}
+catch(error){
+
+console.error(error);
+
+container.innerHTML=
+"<p style='color:red;'>গ্যালারি লোড করা যাচ্ছে না।</p>";
+
+}
+
+}
+
+
+// =================================================
+// DELETE GALLERY
+// =================================================
+
+async function deleteGalleryImage(
+id,
+storagePath
+){
+
+if(!confirm(
+"আপনি কি এই ছবিটি মুছে ফেলতে চান?"
+)){
+
+return;
+
+}
+
+try{
+
+await deleteDoc(
+doc(db,"gallery",id)
+);
+
+if(storagePath){
+
+try{
+
+await deleteObject(
+ref(storage,storagePath)
+);
+
+}
+catch(storageError){
+
+console.warn(
+"Storage file delete error:",
+storageError
+);
+
+}
+
+}
+
+showPhotoMessage(
+"galleryMessage",
+"✅ ছবি মুছে ফেলা হয়েছে।",
+"success"
+);
+
+loadGallery();
+
+}
+catch(error){
+
+console.error(error);
+
+showPhotoMessage(
+"galleryMessage",
+"❌ ছবি মুছে ফেলা যায়নি।",
+"error"
+);
+
+}
+
+}
+
+
+// =================================================
+// NOTICE ADD
+// =================================================
+
+addNoticeBtn.addEventListener(
+"click",
+async()=>{
+
+const title =
+document.getElementById(
+"noticeTitle"
+).value.trim();
+
+const text =
+document.getElementById(
+"noticeText"
+).value.trim();
+
+if(!title || !text){
+
+showMessage(
+"নোটিশের শিরোনাম ও বিস্তারিত লিখুন।",
+"error"
+);
+
+return;
+}
+
+addNoticeBtn.disabled=true;
+
+addNoticeBtn.innerText=
+"প্রকাশ হচ্ছে...";
+
+try{
+
+await addDoc(
+collection(db,"notices"),
+{
+
+title:title,
+
+text:text,
+
+createdAt:Date.now(),
+
+timestamp:
+serverTimestamp()
+
+}
+);
+
+document.getElementById(
+"noticeTitle"
+).value="";
+
+document.getElementById(
+"noticeText"
+).value="";
+
+showMessage(
+"✅ নোটিশ সফলভাবে প্রকাশ হয়েছে।",
+"success"
+);
+
+await loadNotices();
+
+}
+catch(error){
+
+console.error(error);
+
+showMessage(
+"❌ নোটিশ প্রকাশ করা যায়নি।",
+"error"
+);
+
+}
+
+addNoticeBtn.disabled=false;
+
+addNoticeBtn.innerText=
+"📢 নোটিশ প্রকাশ করুন";
+
+});
+
+
+// =================================================
+// LOAD NOTICES
+// =================================================
+
+async function loadNotices(){
+
+noticeList.innerHTML=
+"<p>নোটিশ লোড হচ্ছে...</p>";
+
+try{
+
+const q =
+query(
+collection(db,"notices"),
+orderBy("createdAt","desc")
+);
+
+const snapshot =
+await getDocs(q);
+
+if(snapshot.empty){
+
+noticeList.innerHTML=
+"<p>এখনও কোনো নোটিশ প্রকাশ করা হয়নি।</p>";
+
+return;
+
+}
+
+noticeList.innerHTML="";
+
+snapshot.forEach(
+(item)=>{
+
+const data =
+item.data();
+
+const
